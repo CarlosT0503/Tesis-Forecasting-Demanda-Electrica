@@ -18,7 +18,7 @@ versión de liquidación 0 de CENACE, de carácter preliminar.
 
 ## 2. Archivos esperados por la Ruta B
 
-Los 34 archivos siguientes deben estar en una carpeta `datos_locales/` en la raíz del repositorio (o indicarse con `--data-dir`):
+Los 34 archivos siguientes deben estar en una carpeta `datos_locales_v2/` en la raíz del repositorio (o indicarse con `--data-dir`):
 
 ```
 IGAE_2.xlsx
@@ -26,36 +26,30 @@ Temperaturas promedio.csv
 {REGION}_long.csv   {REGION}_GEN.csv   {REGION}_IMP.csv   {REGION}_EXP.csv      (para cada una de las 8 regiones)
 ```
 
-El esquema columna por columna (nombres exactos, cómo se leen la hoja del IGAE y el archivo de temperatura) está en
-[`DATOS_REQUERIDOS.md`](DATOS_REQUERIDOS.md). En resumen, `{REGION}_long.csv` trae `fecha`, `Hora` (1 a 24) y
-`Estimacion de Demanda por Balance (MWh)`, y los archivos `_GEN`, `_IMP` y `_EXP` traen `fecha`, `hora` y `valor`.
-
-**Comprobar que los archivos son los del estudio.** `datos_locales_MD5SUMS.txt` contiene la suma MD5 de cada archivo. Desde la carpeta de datos:
+El esquema columna por columna está en [`DATOS_REQUERIDOS.md`](DATOS_REQUERIDOS.md). `datos_locales_v2_MD5SUMS.txt` contiene la suma MD5
+de cada archivo usado en el estudio:
 
 ```bash
-cd datos_locales
-md5sum -c ../docs/datos_locales_MD5SUMS.txt        # en Windows: certutil -hashfile <archivo> MD5
+cd datos_locales_v2
+md5sum -c ../docs/datos_locales_v2_MD5SUMS.txt        # en Windows: certutil -hashfile <archivo> MD5
 ```
 
-Los tres trabajadores de Colab que ejecutaron las redes neuronales verificaron los 34 archivos contra esa lista antes de ejecutar
-(resultado registrado en `results/ambiente/ambiente_*.json`, campo `datos`: 34 de 34 coinciden).
+## 3. Preparación de los datos
 
-## 3. Preparación de los datos y lo que NO está disponible
+- El código que lee los archivos, alinea las variables exógenas con la demanda, construye las ventanas y evita usar información posterior
+  al inicio de cada semana de prueba está en `src/tesis_forecast/`.
+- `scripts/generar_imp_exp_v2.py` construye los archivos de importación y exportación desde los reportes de CENACE.
+- El procedimiento que generó los archivos de demanda y de generación por región no se conserva como código.
+  `scripts/verificar_procedencia_series.py` comprueba sobre una muestra que coinciden con los reportes.
 
-- **Disponible:** el código que lee los archivos por región, alinea las variables exógenas con la demanda, construye las ventanas de
-  entrenamiento y de prueba y evita el uso de información posterior a la prueba (`src/tesis_forecast/data/`, `windows.py`, `ventanas_tools.py`).
-- **No disponible:** el procedimiento original que convirtió los reportes diarios de CENACE en los archivos `{REGION}_long.csv`,
-  `_GEN`, `_IMP` y `_EXP`. No se conserva como código. En su lugar, `scripts/verificar_procedencia_series.py` comprueba, sobre una muestra
-  (un día de cada cinco), que las series procesadas coinciden con la versión de mayor liquidación que contiene datos para cada día y que
-  se cumple la ecuación `Estimación = Generación + Importación − Exportación + Intercambio neto`. **No es el script original de construcción.**
-  Quien desee partir de los reportes originales deberá rehacer esa transformación y comprobar sus resultados contra las sumas de verificación.
+## 4. Cómo entran las variables
 
-## 4. Características de los datos que afectan a los resultados
-
-- Las series nacionales mensuales (temperatura e IGAE) terminan en marzo de 2026 y se mantienen constantes (relleno hacia adelante) en las
-  semanas de prueba. Los archivos de importación y exportación solo traen valor real en 2019 y permanecen constantes de 2020 en adelante.
-- La hoja del IGAE se lee por posición de fila y columna (véase `DATOS_REQUERIDOS.md`); un cambio de estructura del archivo desalinearía los índices sin avisar.
-- La variable pronosticada es una estimación de demanda por balance, no una medición directa.
+- Temperatura e IGAE son series nacionales mensuales; cada hora usa el valor observado de su mes (temperatura hasta mayo de 2026; IGAE
+  descargado en noviembre de 2026, con datos hasta septiembre).
+- Generación, importación y exportación son horarias por región. En el horizonte no se conocen y se sustituyen por valores de semanas
+  anteriores (ver la tesis, Sección 5.2).
+- Importación y exportación solo tienen flujo en Baja California, Noreste y Oriental (ambas) y Peninsular (exportación).
+- La variable pronosticada es una estimación de demanda por balance; las semanas de prueba usan la liquidación 0, preliminar.
 
 ## 5. Condiciones de redistribución (revisión del 29/10/2026)
 
@@ -70,21 +64,21 @@ Quien necesite los datos debe obtenerlos de las fuentes oficiales citadas arriba
 
 ## 6. Valores reales de las semanas de prueba (para la verificación completa)
 
-La verificación completa de la Ruta A recalcula las 1 952 métricas desde las predicciones publicadas y los valores reales de demanda de las cuatro semanas de prueba
-(8 regiones × 4 semanas × 168 horas = 5 376 valores). Esos valores son datos de CENACE y **no se incluyen**. Para obtenerlos:
+La verificación completa de la Ruta A recalcula las métricas de los 2 048 pronósticos (y los 160 del experimento de 30 intentos) desde las predicciones publicadas y los valores reales de demanda de las cuatro semanas de prueba
+(8 regiones × 5 semanas × 168 horas = 6 720 valores: las cuatro de prueba y la anterior a S1). Esos valores son datos de CENACE y **no se incluyen**. Para obtenerlos:
 
 1. Descargue de CENACE los reportes «Estimación de la Demanda Real» (enlace de la sección 1) y organícelos en los archivos `{REGION}_long.csv` descritos en
    [`DATOS_REQUERIDOS.md`](DATOS_REQUERIDOS.md). **El procedimiento original que hizo esa transformación no está disponible como código** (sección 3); deberá rehacerlo y
    comprobar el resultado. Las semanas de prueba usan la versión de liquidación 0 (preliminar), que puede haber sido sustituida por versiones posteriores en el portal.
 2. Genere el archivo de valores reales:
-   `python scripts/extraer_valores_reales.py --data-dir datos_locales --salida valores_reales_prueba.csv.gz`
+   `python scripts/extraer_valores_reales.py --data-dir datos_locales_v2 --salida valores_reales_prueba.csv.gz`
    (columnas `ventana`, `region`, `fecha`, `real`; la demanda es la columna «Estimacion de Demanda por Balance (MWh)» y la hora `Hora` corresponde a `fecha + (Hora − 1)` horas).
-3. Ejecute `python scripts/verificar_resultados.py --reales valores_reales_prueba.csv.gz`. El script compara primero cada una de las 40 series (32 de semana × región y 8 de la hora previa a S1) con las huellas
+3. Ejecute `python scripts/verificar_resultados.py --reales valores_reales_prueba.csv.gz`. El script compara primero cada una de las 40 series (32 de semana × región y 8 de la semana anterior a S1) con las huellas
    SHA-256 de [`huellas_valores_reales.csv`](huellas_valores_reales.csv) y se detiene si alguna difiere, por ejemplo porque el portal ya publicó una versión de liquidación distinta.
 
 Las huellas son códigos de verificación de 64 caracteres: permiten confirmar que dos series son idénticas, pero no reconstruir los valores.
 
 **Predicciones del modelo Naive.** El pronóstico del modelo Naive es una línea constante: repite la última hora observada antes de cada semana de prueba, es decir, un dato de CENACE.
-Por eso **las predicciones del modelo Naive no se publican** en `results/predicciones_prueba.csv.gz` (se retiraron las 32 series: ocho regiones por cuatro semanas); el resto de las predicciones sí se publica.
-Con los valores reales de este apartado (que incluyen la hora previa a S1, ventana `PREVIA`) el script de verificación **reconstruye exactamente** esas predicciones y recalcula sus métricas.
+Por eso **las predicciones del modelo Naive no se publican** en `results/predicciones_prueba.csv.gz` ; el resto de las predicciones sí se publica.
+Con los valores reales de este apartado (que incluyen la semana anterior a S1, ventana `PREVIA`) el script de verificación **reconstruye exactamente** esas predicciones y recalcula sus métricas.
 Sin esos valores, las métricas del Naive solo pueden compararse con la tabla publicada, no recalcularse.

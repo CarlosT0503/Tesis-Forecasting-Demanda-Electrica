@@ -1,0 +1,17 @@
+semana,run,modelo,exogenas,horas_entrenamiento,horizonte,intentos_optuna,semilla,commit_desarrollo,generado
+S1,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen_t30,ensemble_stl,Temperatura+IGAE+Generacion,3600,168,30,42,8c6e8fd,2026-12-03T01:35:37.997285+00:00
+S1,FCNN_train3600h_fh168h_Temp-IGAE-Gen_t30,fcnn,Temperatura+IGAE+Generacion,3600,168,30,42,,2026-12-03T02:41:09.460030+00:00
+S1,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen_t30,lstm_direct,Temperatura+IGAE+Generacion,3600,168,30,42,,2026-12-03T11:51:57.830710+00:00
+S1,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen_t30,lstm_resid,Temperatura+IGAE+Generacion,3600,168,30,42,,2026-12-03T05:19:31.023759+00:00
+S2,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen_t30,ensemble_stl,Temperatura+IGAE+Generacion,3600,168,30,42,5ffbc12,2026-12-03T12:01:56.558211+00:00
+S2,FCNN_train3600h_fh168h_Temp-IGAE-Gen_t30,fcnn,Temperatura+IGAE+Generacion,3600,168,30,42,,2026-12-06T00:20:53.853801+00:00
+S2,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen_t30,lstm_direct,Temperatura+IGAE+Generacion,3600,168,30,42,,2026-12-06T00:22:13.011661+00:00
+S2,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen_t30,lstm_resid,Temperatura+IGAE+Generacion,3600,168,30,42,,2026-12-06T02:11:59.677803+00:00
+S3,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen_t30,ensemble_stl,Temperatura+IGAE+Generacion,3600,168,30,42,5ffbc12,2026-12-03T12:05:12.614638+00:00
+S3,FCNN_train3600h_fh168h_Temp-IGAE-Gen_t30,fcnn,Temperatura+IGAE+Generacion,3600,168,30,42,,2026-12-03T06:06:06.839866+00:00
+S3,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen_t30,lstm_direct,Temperatura+IGAE+Generacion,3600,168,30,42,,2026-12-06T22:12:16.993453+00:00
+S3,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen_t30,lstm_resid,Temperatura+IGAE+Generacion,3600,168,30,42,,2026-12-03T02:41:17.170948+00:00
+S4,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen_t30,ensemble_stl,Temperatura+IGAE+Generacion,3600,168,30,42,5ffbc12,2026-12-03T13:57:10.977057+00:00
+S4,FCNN_train3600h_fh168h_Temp-IGAE-Gen_t30,fcnn,Temperatura+IGAE+Generacion,3600,168,30,42,,2026-12-06T05:28:46.886328+00:00
+S4,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen_t30,lstm_direct,Temperatura+IGAE+Generacion,3600,168,30,42,,2026-12-03T17:12:50.539179+00:00
+S4,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen_t30,lstm_resid,Temperatura+IGAE+Generacion,3600,168,30,42,,2026-12-03T11:58:44.963851+00:00

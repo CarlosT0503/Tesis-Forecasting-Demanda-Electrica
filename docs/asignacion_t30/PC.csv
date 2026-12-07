@@ -1,0 +1,5 @@
+ventana,nivel,run_name,trabajador,modelo,regiones,duracion_estimada_min
+S1,T30,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen_t30,PC,ensemble_stl,BCA-CEN-NES-NOR-NTE-OCC-ORI-PEN,126.0
+S2,T30,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen_t30,PC,ensemble_stl,BCA-CEN-NES-NOR-NTE-OCC-ORI-PEN,126.0
+S3,T30,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen_t30,PC,ensemble_stl,BCA-CEN-NES-NOR-NTE-OCC-ORI-PEN,126.0
+S4,T30,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen_t30,PC,ensemble_stl,BCA-CEN-NES-NOR-NTE-OCC-ORI-PEN,126.0

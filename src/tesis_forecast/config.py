@@ -94,6 +94,11 @@ class ExperimentConfig:
     # Pipeline_Resultados/. Con una ventana, el runner materializa los datos
     # hasta el fin de esa semana y escribe en Pipeline_Resultados_Ventanas/<ventana>/.
     ventana: Optional[str] = None
+    # Subconjunto de regiones (27/11/2026). None (default) -> las 8 regiones
+    # de siempre. Se usa para correr importacion/exportacion solo donde hay
+    # flujo (BCA, NES, ORI y, para exportacion, PEN). Se guarda en
+    # config.json y el validador lo usa como regiones esperadas.
+    regiones: Optional[list] = None
 
 
 def build_run_name(modelo: str, train_hours: int, forecast_horizon: int, exogenas: list, sufijo: Optional[str] = None) -> str:
@@ -165,6 +170,7 @@ def resolved_config_dict(
         "seed": config.seed,
         "notas": config.notas,
         "sufijo_run_name": config.sufijo_run_name,
+        "regiones": list(config.regiones) if config.regiones else None,
         "run_name": run_name,
         "git_commit": _git_commit(),
         "generated_at": datetime.now(timezone.utc).isoformat(),

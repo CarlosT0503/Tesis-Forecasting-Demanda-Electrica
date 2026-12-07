@@ -15,9 +15,10 @@ prueba existe para el modelo, y la ausencia de fuga de demanda/exogenas
 regionales es estructural y no depende de que cada modelo se porte bien.
 
 Las dos exogenas globales (`IGAE_2.xlsx`, `Temperaturas promedio.csv`) se
-copian sin cambios: son series mensuales que `data/exogenas.py` ya recorta a
-`FECHA_CORTE_FIN = 2026-03-01`, anterior al entrenamiento de las cuatro
-ventanas.
+copian sin cambios: son series mensuales que `data/exogenas.py` recorta a
+`FECHA_CORTE_FIN`. Desde el 26/11/2026 ese corte es mayo de 2026 (escenario
+B: temperatura e IGAE entran con su valor observado del mes, supuesto
+explicito del diseno); antes era marzo de 2026 (escenario A).
 
 No se importa ninguna libreria pesada (sin tensorflow/optuna/xgboost).
 """

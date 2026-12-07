@@ -14,6 +14,7 @@ quedo resuelta por cual pieza.
 import contextlib
 import json
 import os
+import shutil
 import sys
 import traceback
 from dataclasses import dataclass, field
@@ -152,6 +153,7 @@ class ResolvedRun:
     optuna_n_trials: int
     exogenas: list
     ventana: Optional[str] = None
+    regiones: list = field(default_factory=lambda: list(REGIONS_ALL))
 
 
 @dataclass
@@ -208,6 +210,14 @@ def resolve_run(config: ExperimentConfig) -> ResolvedRun:
             f"Catalogo permitido: {defaults['catalogo']}"
         )
 
+    if config.regiones:
+        ajenas = [r for r in config.regiones if r not in REGIONS_ALL]
+        if ajenas:
+            raise ValueError(f"Regiones desconocidas: {ajenas}. Disponibles: {list(REGIONS_ALL)}")
+        regiones = [r for r in REGIONS_ALL if r in config.regiones]  # orden canonico
+    else:
+        regiones = list(REGIONS_ALL)
+
     run_name = build_run_name(config.modelo, train_hours, forecast_horizon, exogenas, sufijo=config.sufijo_run_name)
 
     if config.ventana:
@@ -230,6 +240,7 @@ def resolve_run(config: ExperimentConfig) -> ResolvedRun:
         optuna_n_trials=optuna_n_trials,
         exogenas=exogenas,
         ventana=config.ventana,
+        regiones=regiones,
     )
 
 
@@ -277,15 +288,19 @@ def _tee_stdout_to_file(path):
         log_file.close()
 
 
-def _preparar_datos_ventana(data_dir: str, ventana_id: str, train_hours: int, run_dir: str) -> str:
+def _preparar_datos_ventana(data_dir: str, ventana_id: str, train_hours: int, run_dir: str, regiones=None) -> str:
     """
     Materializa los datos hasta el fin de la ventana (ver windows.py) y
     devuelve el directorio que los modelos deben usar como `data_dir`. Deja
     una copia del manifiesto en la carpeta de la corrida.
     """
-    destino = os.path.join(windows.carpeta_datos_ventana(ventana_id), f"train{train_hours}h")
+    regiones = list(regiones) if regiones else list(REGIONS_ALL)
+    # Carpeta propia de este proceso (27/11/2026): materializar_datos_ventana retira lo que
+    # su manifiesto anterior escribio, asi que dos corridas en paralelo sobre la misma
+    # ventana no deben compartir carpeta. run_experiment la borra al terminar.
+    destino = os.path.join(windows.carpeta_datos_ventana(ventana_id), f"train{train_hours}h_pid{os.getpid()}")
     manifest = windows.materializar_datos_ventana(
-        data_dir, ventana_id, destino, regiones=REGIONS_ALL, train_hours=train_hours,
+        data_dir, ventana_id, destino, regiones=regiones, train_hours=train_hours,
     )
 
     v = windows.get_ventana(ventana_id)
@@ -343,6 +358,7 @@ def run_experiment(
     forecast_horizon = resolved.forecast_horizon
     optuna_n_trials = resolved.optuna_n_trials
     exogenas = resolved.exogenas
+    regiones = resolved.regiones
 
     if mount_drive:
         io_drive.mount_drive()
@@ -356,7 +372,7 @@ def run_experiment(
                 "SOLO si esta carpeta quedo incompleta."
             )
 
-        reporte = validar_resultado(run_dir)
+        reporte = validar_resultado(run_dir, regiones)
         if reporte.es_completo:
             raise FileExistsError(
                 f"El experimento en {run_dir} ya esta completo (todas las regiones, "
@@ -385,6 +401,7 @@ def run_experiment(
     # permite revisar despues -- o que un agente inspeccione -- que paso en
     # una corrida nocturna sin que nadie haya estado mirando la pantalla.
     log_path = os.path.join(run_dir, "log.txt")
+    data_dir_modelos = data_dir
 
     try:
         with _tee_stdout_to_file(log_path):
@@ -393,14 +410,14 @@ def run_experiment(
 
             data_dir_modelos = data_dir
             if config.ventana:
-                data_dir_modelos = _preparar_datos_ventana(data_dir, config.ventana, train_hours, run_dir)
+                data_dir_modelos = _preparar_datos_ventana(data_dir, config.ventana, train_hours, run_dir, regiones)
 
             exogenas_globales = cargar_exogenas_horarias(data_dir=data_dir_modelos)
 
             modelo_run = MODEL_RUNNERS[config.modelo]
             series_df, metricas_df, trials_df, config_usada_df = modelo_run(
                 exogenas_globales=exogenas_globales,
-                regions_all=REGIONS_ALL,
+                regions_all=regiones,
                 train_hours=train_hours,
                 forecast_horizon=forecast_horizon,
                 exog_cols=exogenas,
@@ -441,7 +458,7 @@ def run_experiment(
                 resumen = errores_log.resumir(errores_log.extraer_errores(log_path))
                 raise RuntimeError(
                     "Ninguna region produjo metricas (0/%d). %s (ver %s)" % (
-                        len(REGIONS_ALL), resumen["texto"] or "Sin errores registrados: revisar regiones omitidas o series insuficientes", log_path))
+                        len(regiones), resumen["texto"] or "Sin errores registrados: revisar regiones omitidas o series insuficientes", log_path))
 
             print("\nExperimento completado.")
             for nombre_archivo, ruta in archivos.items():
@@ -454,6 +471,11 @@ def run_experiment(
             f.write("=" * 80 + "\n")
             f.write(traceback.format_exc())
         raise
+    finally:
+        # Copia derivada de los datos de la ventana (propia de este proceso): el
+        # manifiesto ya quedo en run_dir, la copia no hace falta despues.
+        if config.ventana and data_dir_modelos != data_dir:
+            shutil.rmtree(data_dir_modelos, ignore_errors=True)
 
     mape_promedio = None
     if len(metricas_df) > 0 and "MAPE" in metricas_df.columns:
@@ -463,7 +485,7 @@ def run_experiment(
         run_name=run_name,
         run_dir=run_dir,
         status="completed",
-        regiones_esperadas=len(REGIONS_ALL),
+        regiones_esperadas=len(regiones),
         regiones_con_metricas=len(metricas_df),
         mape_promedio=mape_promedio,
         archivos=archivos,

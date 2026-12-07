@@ -91,6 +91,7 @@ _REQUISITOS_DEFAULT = dict(n_modelos_esperados=1, requiere_trials=False, requier
 
 MODELO_DISPLAY_A_CANONICO = {
     "XGBoost_Tuned_2Semanas": "xgboost",
+    "XGBoost_Tuned": "xgboost",   # etiqueta desde el 27/11/2026
     "LightGBM_Tuned": "lightgbm",
     "LSTM_Directa": "lstm_direct",
     "FCNN_Multivariada_EXOG_Lag168": "fcnn",

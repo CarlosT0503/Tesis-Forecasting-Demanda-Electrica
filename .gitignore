@@ -1,0 +1,8 @@
+# Datos de terceros y salidas locales: no se publican
+datos_locales/
+datos_locales_v2/
+resultados_locales/
+valores_reales_prueba.csv.gz
+.venv/
+__pycache__/
+*.pyc

@@ -83,6 +83,13 @@ numero de horas fijo que ya no aplica.
 
 Ver docs/MODELOS_MIGRADOS.md para el detalle linea por linea de que viene
 de donde.
+
+Cambios del 27/11/2026:
+  - Entrenamiento por defecto de 3600 h (5 meses), igual que el resto de los
+    modelos. Con ese presupuesto `_resolver_window` da window=168 (el techo),
+    igual que XGBoost, y los 10 intentos de Optuna dan valores finitos
+    (medido el 26/11/2026).
+  - `exog_cols=[]` permitido (referencia "sin exogenas": solo rezagos).
 """
 
 import os
@@ -109,7 +116,7 @@ from ..metrics import mape, smape, calcular_metricas
 # =========================================================
 
 FORECAST_HORIZON_DEFAULT = 24 * 7    # 168 horas -- adaptado, igual a XGBoost
-TRAIN_LAST_HOURS_DEFAULT = 24 * 14   # 336 horas = 2 semanas -- adaptado, igual a XGBoost
+TRAIN_LAST_HOURS_DEFAULT = 24 * 30 * 5   # 3600 horas = 5 meses (antes 336 h = 2 semanas), igual a XGBoost
 N_TRIALS_OPTUNA_DEFAULT = 10         # igual a la celda 46 (N_TRIALS_OPTUNA)
 
 WINDOW_DEFAULT = 168                 # techo del window (una semana) -- ver _resolver_window()
@@ -248,7 +255,9 @@ def merge_exogenas(region, exogenas_globales, exog_cols, data_dir):
         exog_df = aux if exog_df is None else exog_df.merge(aux, on="datetime", how="outer")
 
     if exog_df is None:
-        raise ValueError("No hay ninguna exogena activa en exog_cols.")
+        # Sin exogenas (corrida de referencia): solo rezagos de la demanda.
+        print(f"\nExogenas cargadas para {region}: ninguna")
+        return pd.DataFrame({"datetime": pd.Series([], dtype="datetime64[ns]")})
 
     exog_df = exog_df.sort_values("datetime").reset_index(drop=True)
     exog_df[exog_cols] = exog_df[exog_cols].ffill().bfill()

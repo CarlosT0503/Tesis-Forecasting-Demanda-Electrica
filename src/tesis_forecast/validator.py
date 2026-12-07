@@ -33,12 +33,24 @@ class ValidationReport:
     n_filas_con_nan: int = 0
 
 
+def _regiones_de_config(config_path: str) -> Optional[list]:
+    """Regiones declaradas en config.json (corridas sobre un subconjunto, 27/11/2026); None si no hay."""
+    try:
+        with open(config_path, encoding="utf-8") as f:
+            regiones = json.load(f).get("regiones")
+    except (OSError, ValueError, AttributeError):
+        return None
+    return list(regiones) if regiones else None
+
+
 def validar_resultado(run_dir: str, regiones_esperadas: Optional[list] = None) -> ValidationReport:
+    config_path = os.path.join(run_dir, "config.json")
+    if regiones_esperadas is None:
+        regiones_esperadas = _regiones_de_config(config_path)
     regiones_esperadas = list(regiones_esperadas) if regiones_esperadas is not None else list(REGIONS_ALL)
 
     problemas = []
 
-    config_path = os.path.join(run_dir, "config.json")
     metricas_path = os.path.join(run_dir, "metricas.csv")
     series_path = os.path.join(run_dir, "series.csv")
 

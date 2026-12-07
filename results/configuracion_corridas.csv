@@ -1,217 +1,301 @@
-ventana,test_start,test_end,modelo,exogenas,train_hours,forecast_horizon,optuna_n_trials,seed,notas,sufijo_run_name,run_name,git_commit,generated_at,origen
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,ar_resid_trend_seasonal,[],3600,168,,42,S-ext T1,,AR_Resid_Trend_Seasonal_train3600h_fh168h,7b2a0a9,2026-10-18T01:21:10.730771+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,ar,[],3600,168,,42,S-ext T1 baseline ventana fija,,AR_train3600h_fh168h,7b2a0a9,2026-10-18T01:28:10.134487+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,ensemble_stl,"[""Exportacion""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Exp,,2026-10-25T22:28:42.798704+00:00,W2
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,ensemble_stl,"[""Generacion""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Gen,,2026-10-25T22:39:44.592412+00:00,W3
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,ensemble_stl,"[""IGAE""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_IGAE,,2026-10-25T22:11:57.029938+00:00,W3
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,ensemble_stl,"[""Importacion""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Imp,,2026-10-25T22:21:20.915380+00:00,PRINCIPAL
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,ensemble_stl,"[""Temperatura""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Temp,,2026-10-25T22:03:56.081209+00:00,W2
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,ensemble_stl,"[""Temperatura"", ""IGAE""]",3600,168,5.0,42,S-ext T3 Temp+IGAE,,Ensemble_STL_train3600h_fh168h_Temp-IGAE,,2026-10-25T22:45:53.659449+00:00,PRINCIPAL
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,ensemble_stl,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",3600,168,5.0,42,S-ext T2,,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-22T18:29:17.469359+00:00,PRINCIPAL
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,fcnn,"[""Exportacion""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Exp,,2026-10-25T23:27:32.330920+00:00,W3
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,fcnn,"[""Generacion""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Gen,,2026-10-25T23:09:05.969304+00:00,PRINCIPAL
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,fcnn,"[""IGAE""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_IGAE,,2026-10-25T22:55:40.838864+00:00,W2
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,fcnn,"[""Importacion""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Imp,,2026-10-25T23:32:13.947390+00:00,PRINCIPAL
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,fcnn,"[""Temperatura""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Temp,,2026-10-25T23:05:07.943493+00:00,W3
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,fcnn,"[""Temperatura"", ""IGAE""]",3600,168,5.0,42,S-ext T3 Temp+IGAE,,FCNN_train3600h_fh168h_Temp-IGAE,,2026-10-25T23:19:12.755429+00:00,W2
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,fcnn,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",3600,168,5.0,42,S-ext T2,,FCNN_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-18T18:35:35.563705+00:00,PRINCIPAL
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_direct,"[""Exportacion""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Exp,,2026-10-26T00:44:38.815386+00:00,W2
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_direct,"[""Generacion""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Gen,,2026-10-26T00:12:39.134411+00:00,W2
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_direct,"[""IGAE""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_IGAE,,2026-10-25T23:51:32.015960+00:00,W3
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_direct,"[""Importacion""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Imp,,2026-10-26T00:21:33.271498+00:00,W3
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_direct,"[""Temperatura""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Temp,,2026-10-25T23:40:55.457865+00:00,W2
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_direct,"[""Temperatura"", ""IGAE""]",2160,168,10.0,42,S-ext T3 Temp+IGAE,,LSTM_Directa_train2160h_fh168h_Temp-IGAE,,2026-10-26T00:55:04.663018+00:00,W3
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_direct,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",2160,168,10.0,42,S-ext T2,,LSTM_Directa_train2160h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-18T19:12:54.491169+00:00,PRINCIPAL
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_resid,"[""Exportacion""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Exp,,2026-10-26T01:41:59.686146+00:00,W3
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_resid,"[""Generacion""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Gen,,2026-10-26T01:30:58.714204+00:00,W3
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_resid,"[""IGAE""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_IGAE,,2026-10-26T01:19:38.560812+00:00,W2
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_resid,"[""Importacion""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Imp,,2026-10-26T01:34:33.006597+00:00,W2
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_resid,"[""Temperatura""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp,,2026-10-25T23:56:37.893804+00:00,PRINCIPAL
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_resid,"[""Temperatura"", ""IGAE""]",3600,168,5.0,42,S-ext T3 Temp+IGAE,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE,,2026-10-26T00:10:11.738148+00:00,PRINCIPAL
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lstm_resid,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",3600,168,5.0,42,S-ext T2,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-18T18:58:58.020538+00:00,PRINCIPAL
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lightgbm,"[""Exportacion""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Exp,cdef4c3,2026-10-18T17:28:26.773472+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lightgbm,"[""Generacion""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Gen,cdef4c3,2026-10-18T17:26:11.612302+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lightgbm,"[""IGAE""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_IGAE,cdef4c3,2026-10-18T17:25:05.197580+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lightgbm,"[""Importacion""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Imp,cdef4c3,2026-10-18T17:27:19.467527+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lightgbm,"[""Temperatura""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Temp,cdef4c3,2026-10-18T17:24:00.237354+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lightgbm,"[""Temperatura"", ""IGAE""]",336,168,10.0,42,S-ext T3 Temp+IGAE,,LightGBM_train336h_fh168h_Temp-IGAE,cdef4c3,2026-10-18T17:29:33.821959+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,lightgbm,"[""Temperatura"", ""Primarias"", ""Secundarias"", ""Terciarias"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",336,168,10.0,42,S-ext T1,,LightGBM_train336h_fh168h_Temp-Prim-Sec-Terc-IGAE-Gen-Imp-Exp,1b90bae,2026-10-18T16:47:08.831831+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,naive_trend_seasonal,[],3600,168,,42,S-ext T1,,Naive_Trend_Seasonal_train3600h_fh168h,7b2a0a9,2026-10-18T01:17:14.196703+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,naive_trend,[],3600,168,,42,S-ext T1 baseline ventana fija,,Naive_Trend_train3600h_fh168h,7b2a0a9,2026-10-18T01:15:35.925817+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,naive,[],3600,168,,42,S-ext T1 baseline ventana fija,,Naive_train3600h_fh168h,7b2a0a9,2026-10-18T01:14:04.231619+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,sarimax,"[""Exportacion""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Exp,38dba26,2026-10-20T20:26:02.790545+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,sarimax,"[""Generacion""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Gen,4db71a7,2026-10-19T20:48:55.788452+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,sarimax,"[""IGAE""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_IGAE,cdef4c3,2026-10-18T23:39:20.033478+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,sarimax,"[""Importacion""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Imp,4db71a7,2026-10-20T17:56:15.017661+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,sarimax,"[""Temperatura""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Temp,cdef4c3,2026-10-18T21:21:24.816058+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,sarimax,"[""Temperatura"", ""IGAE""]",1440,168,,42,S-ext T3 Temp+IGAE,,SARIMAX_train1440h_fh168h_Temp-IGAE,608ca6a,2026-10-21T19:01:59.993131+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,sarimax,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",1440,168,,42,S-ext T1,,SARIMAX_train1440h_fh168h_Temp-IGAE-Gen-Imp-Exp,cdef4c3,2026-10-18T16:51:09.908259+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,xgboost,"[""Exportacion""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Exp,cdef4c3,2026-10-18T17:19:26.928396+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,xgboost,"[""Generacion""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Gen,cdef4c3,2026-10-18T17:15:16.987101+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,xgboost,"[""IGAE""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_IGAE,cdef4c3,2026-10-18T17:13:12.158710+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,xgboost,"[""Importacion""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Imp,cdef4c3,2026-10-18T17:17:21.844992+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,xgboost,"[""Temperatura""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Temp,cdef4c3,2026-10-18T17:11:10.670520+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,xgboost,"[""Temperatura"", ""IGAE""]",336,168,10.0,42,S-ext T3 Temp+IGAE,,XGBoost_train336h_fh168h_Temp-IGAE,cdef4c3,2026-10-18T17:21:31.993986+00:00,PC
-S1,2026-04-26 00:00:00,2026-05-02 23:00:00,xgboost,"[""Temperatura"", ""Primarias"", ""Secundarias"", ""Terciarias"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",336,168,10.0,42,S-ext T1,,XGBoost_train336h_fh168h_Temp-Prim-Sec-Terc-IGAE-Gen-Imp-Exp,1b90bae,2026-10-18T16:17:13.911023+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,ar_resid_trend_seasonal,[],3600,168,,42,S-ext T1,,AR_Resid_Trend_Seasonal_train3600h_fh168h,f49a305,2026-10-18T01:43:12.753463+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,ar,[],3600,168,,42,S-ext T1 baseline ventana fija,,AR_train3600h_fh168h,f49a305,2026-10-18T01:51:51.028370+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,ensemble_stl,"[""Exportacion""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Exp,,2026-10-26T00:50:15.052286+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,ensemble_stl,"[""Generacion""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Gen,,2026-10-26T02:18:04.414690+00:00,W2
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,ensemble_stl,"[""IGAE""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_IGAE,,2026-10-26T00:22:57.539189+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,ensemble_stl,"[""Importacion""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Imp,,2026-10-26T01:57:39.806458+00:00,W3
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,ensemble_stl,"[""Temperatura""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Temp,,2026-10-26T01:51:03.614856+00:00,W2
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,ensemble_stl,"[""Temperatura"", ""IGAE""]",3600,168,5.0,42,S-ext T3 Temp+IGAE,,Ensemble_STL_train3600h_fh168h_Temp-IGAE,,2026-10-26T02:23:39.147410+00:00,W3
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,ensemble_stl,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",3600,168,5.0,42,S-ext T2,,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-22T21:31:05.897664+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,fcnn,"[""Exportacion""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Exp,,2026-10-25T01:23:34.294575+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,fcnn,"[""Generacion""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Gen,,2026-10-25T00:33:29.882367+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,fcnn,"[""IGAE""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_IGAE,,2026-10-25T00:07:48.133741+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,fcnn,"[""Importacion""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Imp,,2026-10-25T00:58:00.710249+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,fcnn,"[""Temperatura""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Temp,,2026-10-24T23:42:59.014843+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,fcnn,"[""Temperatura"", ""IGAE""]",3600,168,5.0,42,S-ext T3 Temp+IGAE,,FCNN_train3600h_fh168h_Temp-IGAE,,2026-10-25T17:19:03.979236+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,fcnn,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",3600,168,5.0,42,S-ext T2,,FCNN_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-22T19:55:10.002108+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_direct,"[""Exportacion""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Exp,,2026-10-26T01:51:34.320258+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_direct,"[""Generacion""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Gen,,2026-10-26T02:50:13.023552+00:00,W3
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_direct,"[""IGAE""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_IGAE,,2026-10-26T14:25:10.362655+00:00,W2
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_direct,"[""Importacion""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Imp,,2026-10-26T01:17:47.634326+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_direct,"[""Temperatura""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Temp,,2026-10-26T02:44:38.847915+00:00,W2
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_direct,"[""Temperatura"", ""IGAE""]",2160,168,10.0,42,S-ext T3 Temp+IGAE,,LSTM_Directa_train2160h_fh168h_Temp-IGAE,,2026-10-26T14:29:26.764123+00:00,W3
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_direct,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",2160,168,10.0,42,S-ext T2,,LSTM_Directa_train2160h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-22T20:31:49.060966+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_resid,"[""Exportacion""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Exp,,2026-10-26T02:39:57.318360+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_resid,"[""Generacion""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Gen,,2026-10-26T02:25:22.129603+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_resid,"[""IGAE""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_IGAE,,2026-10-26T14:45:14.394864+00:00,W2
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_resid,"[""Importacion""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Imp,,2026-10-26T15:23:09.711344+00:00,W3
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_resid,"[""Temperatura""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp,,2026-10-26T14:56:31.693918+00:00,W3
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_resid,"[""Temperatura"", ""IGAE""]",3600,168,5.0,42,S-ext T3 Temp+IGAE,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE,,2026-10-26T15:18:05.803835+00:00,W2
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lstm_resid,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",3600,168,5.0,42,S-ext T2,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-22T20:19:07.403212+00:00,PRINCIPAL
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lightgbm,"[""Exportacion""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Exp,cdef4c3,2026-10-18T17:48:04.341576+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lightgbm,"[""Generacion""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Gen,cdef4c3,2026-10-18T17:45:50.781682+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lightgbm,"[""IGAE""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_IGAE,cdef4c3,2026-10-18T17:44:44.582724+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lightgbm,"[""Importacion""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Imp,cdef4c3,2026-10-18T17:46:57.713096+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lightgbm,"[""Temperatura""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Temp,cdef4c3,2026-10-18T17:43:40.524482+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lightgbm,"[""Temperatura"", ""IGAE""]",336,168,10.0,42,S-ext T3 Temp+IGAE,,LightGBM_train336h_fh168h_Temp-IGAE,cdef4c3,2026-10-18T17:49:12.431084+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,lightgbm,"[""Temperatura"", ""Primarias"", ""Secundarias"", ""Terciarias"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",336,168,10.0,42,S-ext T1,,LightGBM_train336h_fh168h_Temp-Prim-Sec-Terc-IGAE-Gen-Imp-Exp,1b90bae,2026-10-18T16:47:52.856287+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,naive_trend_seasonal,[],3600,168,,42,S-ext T1,,Naive_Trend_Seasonal_train3600h_fh168h,f49a305,2026-10-18T01:37:26.058150+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,naive_trend,[],3600,168,,42,S-ext T1 baseline ventana fija,,Naive_Trend_train3600h_fh168h,f49a305,2026-10-18T01:35:18.053640+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,naive,[],3600,168,,42,S-ext T1 baseline ventana fija,,Naive_train3600h_fh168h,f49a305,2026-10-18T01:33:06.805285+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,sarimax,"[""Exportacion""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Exp,38dba26,2026-10-20T20:20:10.317662+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,sarimax,"[""Generacion""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Gen,397018c,2026-10-19T02:38:00.835327+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,sarimax,"[""IGAE""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_IGAE,cdef4c3,2026-10-19T00:05:40.350289+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,sarimax,"[""Importacion""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Imp,4db71a7,2026-10-20T18:10:25.619757+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,sarimax,"[""Temperatura""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Temp,cdef4c3,2026-10-18T22:10:34.449668+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,sarimax,"[""Temperatura"", ""IGAE""]",1440,168,,42,S-ext T3 Temp+IGAE,,SARIMAX_train1440h_fh168h_Temp-IGAE,608ca6a,2026-10-21T19:02:50.973847+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,sarimax,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",1440,168,,42,S-ext T1,,SARIMAX_train1440h_fh168h_Temp-IGAE-Gen-Imp-Exp,cdef4c3,2026-10-18T18:10:10.995907+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,xgboost,"[""Exportacion""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Exp,cdef4c3,2026-10-18T17:39:13.167704+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,xgboost,"[""Generacion""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Gen,cdef4c3,2026-10-18T17:34:55.008421+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,xgboost,"[""IGAE""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_IGAE,cdef4c3,2026-10-18T17:32:52.375343+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,xgboost,"[""Importacion""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Imp,cdef4c3,2026-10-18T17:37:05.032141+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,xgboost,"[""Temperatura""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Temp,cdef4c3,2026-10-18T17:30:50.345683+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,xgboost,"[""Temperatura"", ""IGAE""]",336,168,10.0,42,S-ext T3 Temp+IGAE,,XGBoost_train336h_fh168h_Temp-IGAE,cdef4c3,2026-10-18T17:41:23.197063+00:00,PC
-S2,2026-05-03 00:00:00,2026-05-09 23:00:00,xgboost,"[""Temperatura"", ""Primarias"", ""Secundarias"", ""Terciarias"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",336,168,10.0,42,S-ext T1,,XGBoost_train336h_fh168h_Temp-Prim-Sec-Terc-IGAE-Gen-Imp-Exp,1b90bae,2026-10-18T16:47:30.732890+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,ar_resid_trend_seasonal,[],3600,168,,42,S-ext T1,,AR_Resid_Trend_Seasonal_train3600h_fh168h,f49a305,2026-10-18T02:06:35.828441+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,ar,[],3600,168,,42,S-ext T1 baseline ventana fija,,AR_train3600h_fh168h,f49a305,2026-10-18T02:15:05.135611+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,ensemble_stl,"[""Exportacion""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Exp,,2026-10-26T16:22:22.603705+00:00,W2
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,ensemble_stl,"[""Generacion""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Gen,,2026-10-26T16:25:58.706482+00:00,W3
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,ensemble_stl,"[""IGAE""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_IGAE,,2026-10-26T15:49:57.728881+00:00,W3
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,ensemble_stl,"[""Importacion""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Imp,,2026-10-26T15:44:59.396243+00:00,W2
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,ensemble_stl,"[""Temperatura""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Temp,,2026-10-26T02:56:35.140997+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,ensemble_stl,"[""Temperatura"", ""IGAE""]",3600,168,5.0,42,S-ext T3 Temp+IGAE,,Ensemble_STL_train3600h_fh168h_Temp-IGAE,,2026-10-26T03:20:02.431392+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,ensemble_stl,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",3600,168,5.0,42,S-ext T2,,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-24T19:19:59.648178+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,fcnn,"[""Exportacion""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Exp,,2026-10-26T04:53:42.524644+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,fcnn,"[""Generacion""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Gen,,2026-10-26T04:06:47.525865+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,fcnn,"[""IGAE""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_IGAE,,2026-10-26T03:43:47.650806+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,fcnn,"[""Importacion""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Imp,,2026-10-26T04:30:02.813547+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,fcnn,"[""Temperatura""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Temp,,2026-10-27T17:31:53.086676+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,fcnn,"[""Temperatura"", ""IGAE""]",3600,168,5.0,42,S-ext T3 Temp+IGAE,,FCNN_train3600h_fh168h_Temp-IGAE,,2026-10-26T05:08:28.792969+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,fcnn,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",3600,168,5.0,42,S-ext T2,,FCNN_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-22T21:56:45.791170+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_direct,"[""Exportacion""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Exp,,2026-10-26T13:27:03.231385+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_direct,"[""Generacion""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Gen,,2026-10-26T17:01:47.372473+00:00,W2
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_direct,"[""IGAE""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_IGAE,,2026-10-26T13:09:59.804687+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_direct,"[""Importacion""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Imp,,2026-10-26T19:58:48.996804+00:00,W3
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_direct,"[""Temperatura""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Temp,,2026-10-26T17:01:55.672135+00:00,W3
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_direct,"[""Temperatura"", ""IGAE""]",2160,168,10.0,42,S-ext T3 Temp+IGAE,,LSTM_Directa_train2160h_fh168h_Temp-IGAE,,2026-10-26T18:24:35.752330+00:00,W2
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_direct,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",2160,168,10.0,42,S-ext T2,,LSTM_Directa_train2160h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-24T18:31:03.594250+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_resid,"[""Exportacion""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Exp,,2026-10-26T14:20:44.666620+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_resid,"[""Generacion""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Gen,,2026-10-26T14:01:55.359198+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_resid,"[""IGAE""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_IGAE,,2026-10-26T20:15:35.788482+00:00,W2
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_resid,"[""Importacion""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Imp,,2026-10-26T20:13:00.147574+00:00,W3
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_resid,"[""Temperatura""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp,,2026-10-26T19:58:52.614418+00:00,W2
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_resid,"[""Temperatura"", ""IGAE""]",3600,168,5.0,42,S-ext T3 Temp+IGAE,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE,,2026-10-26T20:32:12.714937+00:00,W3
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lstm_resid,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",3600,168,5.0,42,S-ext T2,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-22T22:19:50.344473+00:00,PRINCIPAL
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lightgbm,"[""Exportacion""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Exp,cdef4c3,2026-10-18T18:07:49.441700+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lightgbm,"[""Generacion""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Gen,cdef4c3,2026-10-18T18:05:32.950874+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lightgbm,"[""IGAE""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_IGAE,cdef4c3,2026-10-18T18:04:25.579439+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lightgbm,"[""Importacion""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Imp,cdef4c3,2026-10-18T18:06:40.184670+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lightgbm,"[""Temperatura""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Temp,cdef4c3,2026-10-18T18:03:21.001399+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lightgbm,"[""Temperatura"", ""IGAE""]",336,168,10.0,42,S-ext T3 Temp+IGAE,,LightGBM_train336h_fh168h_Temp-IGAE,cdef4c3,2026-10-18T18:08:56.288924+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,lightgbm,"[""Temperatura"", ""Primarias"", ""Secundarias"", ""Terciarias"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",336,168,10.0,42,S-ext T1,,LightGBM_train336h_fh168h_Temp-Prim-Sec-Terc-IGAE-Gen-Imp-Exp,cdef4c3,2026-10-18T16:49:31.243120+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,naive_trend_seasonal,[],3600,168,,42,S-ext T1,,Naive_Trend_Seasonal_train3600h_fh168h,f49a305,2026-10-18T02:00:54.512625+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,naive_trend,[],3600,168,,42,S-ext T1 baseline ventana fija,,Naive_Trend_train3600h_fh168h,f49a305,2026-10-18T01:58:50.795725+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,naive,[],3600,168,,42,S-ext T1 baseline ventana fija,,Naive_train3600h_fh168h,f49a305,2026-10-18T01:56:43.669825+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,sarimax,"[""Exportacion""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Exp,790ed1f,2026-10-23T20:20:04.965668+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,sarimax,"[""Generacion""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Gen,548cdef,2026-10-22T18:21:14.525226+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,sarimax,"[""IGAE""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_IGAE,548cdef,2026-10-22T17:54:16.614880+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,sarimax,"[""Importacion""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Imp,790ed1f,2026-10-22T20:42:06.410571+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,sarimax,"[""Temperatura""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Temp,608ca6a,2026-10-21T19:27:15.812088+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,sarimax,"[""Temperatura"", ""IGAE""]",1440,168,,42,S-ext T3 Temp+IGAE,,SARIMAX_train1440h_fh168h_Temp-IGAE,790ed1f,2026-10-24T00:57:53.062753+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,sarimax,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",1440,168,,42,S-ext T1,,SARIMAX_train1440h_fh168h_Temp-IGAE-Gen-Imp-Exp,cdef4c3,2026-10-18T18:41:01.555630+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,xgboost,"[""Exportacion""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Exp,cdef4c3,2026-10-18T17:58:49.754825+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,xgboost,"[""Generacion""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Gen,cdef4c3,2026-10-18T17:54:37.939205+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,xgboost,"[""IGAE""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_IGAE,cdef4c3,2026-10-18T17:52:34.995424+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,xgboost,"[""Importacion""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Imp,cdef4c3,2026-10-18T17:56:43.126387+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,xgboost,"[""Temperatura""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Temp,cdef4c3,2026-10-18T17:50:30.597606+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,xgboost,"[""Temperatura"", ""IGAE""]",336,168,10.0,42,S-ext T3 Temp+IGAE,,XGBoost_train336h_fh168h_Temp-IGAE,cdef4c3,2026-10-18T18:00:57.306253+00:00,PC
-S3,2026-05-10 00:00:00,2026-05-16 23:00:00,xgboost,"[""Temperatura"", ""Primarias"", ""Secundarias"", ""Terciarias"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",336,168,10.0,42,S-ext T1,,XGBoost_train336h_fh168h_Temp-Prim-Sec-Terc-IGAE-Gen-Imp-Exp,1b90bae,2026-10-18T16:48:43.999372+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,ar_resid_trend_seasonal,[],3600,168,,42,S-ext T1,,AR_Resid_Trend_Seasonal_train3600h_fh168h,228e482,2026-10-18T01:00:09.387954+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,ar,[],3600,168,,42,S-ext T1 baseline ventana fija,,AR_train3600h_fh168h,228e482,2026-10-18T01:03:51.486783+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,ensemble_stl,"[""Exportacion""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Exp,,2026-10-26T15:30:26.230953+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,ensemble_stl,"[""Generacion""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Gen,,2026-10-26T15:10:11.893085+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,ensemble_stl,"[""IGAE""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_IGAE,,2026-10-26T15:00:54.076113+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,ensemble_stl,"[""Importacion""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Imp,,2026-10-26T15:20:28.404402+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,ensemble_stl,"[""Temperatura""]",3600,168,5.0,42,S-ext T3 individual,,Ensemble_STL_train3600h_fh168h_Temp,,2026-10-26T14:50:42.332212+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,ensemble_stl,"[""Temperatura"", ""IGAE""]",3600,168,5.0,42,S-ext T3 Temp+IGAE,,Ensemble_STL_train3600h_fh168h_Temp-IGAE,,2026-10-26T15:39:47.781191+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,ensemble_stl,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",3600,168,5.0,42,S-ext T2,,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-22T18:20:17.455253+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,fcnn,"[""Exportacion""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Exp,,2026-10-19T15:18:35.295344+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,fcnn,"[""Generacion""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Gen,,2026-10-19T03:11:51.221195+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,fcnn,"[""IGAE""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_IGAE,,2026-10-19T02:44:15.683936+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,fcnn,"[""Importacion""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Imp,,2026-10-19T14:44:18.545499+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,fcnn,"[""Temperatura""]",3600,168,5.0,42,S-ext T3 individual,,FCNN_train3600h_fh168h_Temp,,2026-10-19T02:15:19.143086+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,fcnn,"[""Temperatura"", ""IGAE""]",3600,168,5.0,42,S-ext T3 Temp+IGAE,,FCNN_train3600h_fh168h_Temp-IGAE,,2026-10-20T23:33:30.312791+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,fcnn,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",3600,168,5.0,42,S-ext T2,,FCNN_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-18T16:41:06.957813+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_direct,"[""Exportacion""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Exp,,2026-10-19T01:35:48.218104+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_direct,"[""Generacion""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Gen,,2026-10-19T00:25:25.844085+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_direct,"[""IGAE""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_IGAE,,2026-10-18T23:50:36.176692+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_direct,"[""Importacion""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Imp,,2026-10-19T00:58:37.177973+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_direct,"[""Temperatura""]",2160,168,10.0,42,S-ext T3 individual,,LSTM_Directa_train2160h_fh168h_Temp,,2026-10-18T23:33:56.979945+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_direct,"[""Temperatura"", ""IGAE""]",2160,168,10.0,42,S-ext T3 Temp+IGAE,,LSTM_Directa_train2160h_fh168h_Temp-IGAE,,2026-10-20T22:43:58.900986+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_direct,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",2160,168,10.0,42,S-ext T2,,LSTM_Directa_train2160h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-18T17:10:37.003616+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_resid,"[""Exportacion""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Exp,,2026-10-20T22:26:31.768767+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_resid,"[""Generacion""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Gen,,2026-10-20T21:54:17.665477+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_resid,"[""IGAE""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_IGAE,,2026-10-20T21:38:38.668817+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_resid,"[""Importacion""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Imp,,2026-10-20T22:07:35.688525+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_resid,"[""Temperatura""]",3600,168,5.0,42,S-ext T3 individual,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp,,2026-10-20T21:22:58.053508+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_resid,"[""Temperatura"", ""IGAE""]",3600,168,5.0,42,S-ext T3 Temp+IGAE,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE,,2026-10-26T15:49:23.294455+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lstm_resid,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",3600,168,5.0,42,S-ext T2,,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,,2026-10-18T16:59:21.114909+00:00,PRINCIPAL
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lightgbm,"[""Exportacion""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Exp,cdef4c3,2026-10-18T17:08:44.026715+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lightgbm,"[""Generacion""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Gen,cdef4c3,2026-10-18T17:06:26.688695+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lightgbm,"[""IGAE""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_IGAE,cdef4c3,2026-10-18T17:04:56.315319+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lightgbm,"[""Importacion""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Imp,cdef4c3,2026-10-18T17:07:36.355299+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lightgbm,"[""Temperatura""]",336,168,10.0,42,S-ext T3 individual,,LightGBM_train336h_fh168h_Temp,cdef4c3,2026-10-18T17:03:49.862756+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lightgbm,"[""Temperatura"", ""IGAE""]",336,168,10.0,42,S-ext T3 Temp+IGAE,,LightGBM_train336h_fh168h_Temp-IGAE,cdef4c3,2026-10-18T17:09:50.932316+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,lightgbm,"[""Temperatura"", ""Primarias"", ""Secundarias"", ""Terciarias"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",336,168,10.0,42,S-ext T1,,LightGBM_train336h_fh168h_Temp-Prim-Sec-Terc-IGAE-Gen-Imp-Exp,1b90bae,2026-10-18T16:12:41.616428+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,naive_trend_seasonal,[],3600,168,,42,S-ext T1,,Naive_Trend_Seasonal_train3600h_fh168h,228e482,2026-10-18T00:58:11.026913+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,naive_trend,[],3600,168,,42,S-ext T1 baseline ventana fija,,Naive_Trend_train3600h_fh168h,228e482,2026-10-18T00:57:40.889273+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,naive,[],3600,168,,42,S-ext T1 baseline ventana fija,,Naive_train3600h_fh168h,228e482,2026-10-18T00:57:10.035243+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,sarimax,"[""Exportacion""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Exp,4db71a7,2026-10-20T17:54:30.595906+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,sarimax,"[""Generacion""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Gen,cdef4c3,2026-10-19T00:31:04.096383+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,sarimax,"[""IGAE""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_IGAE,cdef4c3,2026-10-18T22:15:06.252551+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,sarimax,"[""Importacion""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Imp,4db71a7,2026-10-19T20:48:29.574026+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,sarimax,"[""Temperatura""]",1440,168,,42,S-ext T3 individual,,SARIMAX_train1440h_fh168h_Temp,cdef4c3,2026-10-18T20:24:25.537912+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,sarimax,"[""Temperatura"", ""IGAE""]",1440,168,,42,S-ext T3 Temp+IGAE,,SARIMAX_train1440h_fh168h_Temp-IGAE,608ca6a,2026-10-21T19:01:38.819702+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,sarimax,"[""Temperatura"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",1440,168,,42,S-ext T1,,SARIMAX_train1440h_fh168h_Temp-IGAE-Gen-Imp-Exp,cdef4c3,2026-10-18T16:50:21.335443+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,xgboost,"[""Exportacion""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Exp,cdef4c3,2026-10-18T16:59:10.866410+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,xgboost,"[""Generacion""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Gen,cdef4c3,2026-10-18T16:55:03.045316+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,xgboost,"[""IGAE""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_IGAE,cdef4c3,2026-10-18T16:53:13.430245+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,xgboost,"[""Importacion""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Imp,cdef4c3,2026-10-18T16:57:19.566207+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,xgboost,"[""Temperatura""]",336,168,10.0,42,S-ext T3 individual,,XGBoost_train336h_fh168h_Temp,cdef4c3,2026-10-18T16:51:30.730557+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,xgboost,"[""Temperatura"", ""IGAE""]",336,168,10.0,42,S-ext T3 Temp+IGAE,,XGBoost_train336h_fh168h_Temp-IGAE,cdef4c3,2026-10-18T17:01:02.363249+00:00,PC
-S4,2026-05-17 00:00:00,2026-05-23 23:00:00,xgboost,"[""Temperatura"", ""Primarias"", ""Secundarias"", ""Terciarias"", ""IGAE"", ""Generacion"", ""Importacion"", ""Exportacion""]",336,168,10.0,42,S-ext T1,,XGBoost_train336h_fh168h_Temp-Prim-Sec-Terc-IGAE-Gen-Imp-Exp,6f2d830,2026-10-18T16:07:40.393586+00:00,PC
+semana,run,modelo,exogenas,horas_entrenamiento,horizonte,intentos_optuna,semilla,commit_desarrollo,generado
+S1,AR_train3600h_fh168h,ar,,3600,168,,42,7b2a0a9,2026-10-18T01:28:10.134487+00:00
+S1,AR_Resid_Trend_Seasonal_train3600h_fh168h,ar_resid_trend_seasonal,,3600,168,,42,7b2a0a9,2026-10-18T01:21:10.730771+00:00
+S1,Ensemble_STL_train3600h_fh168h_Exp,ensemble_stl,Exportacion,3600,168,5.0,42,,2026-11-29T03:29:52.146642+00:00
+S1,Ensemble_STL_train3600h_fh168h_Gen,ensemble_stl,Generacion,3600,168,5.0,42,,2026-10-25T22:39:44.592412+00:00
+S1,Ensemble_STL_train3600h_fh168h_IGAE,ensemble_stl,IGAE,3600,168,5.0,42,,2026-12-01T01:22:56.050984+00:00
+S1,Ensemble_STL_train3600h_fh168h_Imp,ensemble_stl,Importacion,3600,168,5.0,42,,2026-11-28T23:38:08.700353+00:00
+S1,Ensemble_STL_train3600h_fh168h_Temp,ensemble_stl,Temperatura,3600,168,5.0,42,,2026-11-28T23:08:25.498896+00:00
+S1,Ensemble_STL_train3600h_fh168h_Temp-IGAE,ensemble_stl,Temperatura+IGAE,3600,168,5.0,42,,2026-11-29T03:43:59.715931+00:00
+S1,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen,ensemble_stl,Temperatura+IGAE+Generacion,3600,168,5.0,42,,2026-11-28T23:46:35.998163+00:00
+S1,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen-Exp,ensemble_stl,Temperatura+IGAE+Generacion+Exportacion,3600,168,5.0,42,,2026-12-01T01:51:30.477614+00:00
+S1,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,ensemble_stl,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,5.0,42,,2026-11-29T00:13:19.487346+00:00
+S1,Ensemble_STL_train3600h_fh168h,ensemble_stl,,3600,168,5.0,42,,2026-11-28T22:38:02.743219+00:00
+S1,FCNN_train3600h_fh168h_Exp,fcnn,Exportacion,3600,168,5.0,42,,2026-11-29T00:05:48.609579+00:00
+S1,FCNN_train3600h_fh168h_Gen,fcnn,Generacion,3600,168,5.0,42,,2026-10-25T23:09:05.969304+00:00
+S1,FCNN_train3600h_fh168h_IGAE,fcnn,IGAE,3600,168,5.0,42,,2026-11-28T19:29:08.385419+00:00
+S1,FCNN_train3600h_fh168h_Imp,fcnn,Importacion,3600,168,5.0,42,,2026-11-30T16:58:34.325061+00:00
+S1,FCNN_train3600h_fh168h_Temp,fcnn,Temperatura,3600,168,5.0,42,,2026-11-30T16:37:52.843579+00:00
+S1,FCNN_train3600h_fh168h_Temp-IGAE,fcnn,Temperatura+IGAE,3600,168,5.0,42,,2026-11-29T00:19:46.463158+00:00
+S1,FCNN_train3600h_fh168h_Temp-IGAE-Gen,fcnn,Temperatura+IGAE+Generacion,3600,168,5.0,42,,2026-11-30T17:09:02.617328+00:00
+S1,FCNN_train3600h_fh168h_Temp-IGAE-Gen-Exp,fcnn,Temperatura+IGAE+Generacion+Exportacion,3600,168,5.0,42,,2026-11-29T00:51:31.655506+00:00
+S1,FCNN_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,fcnn,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,5.0,42,,2026-11-29T00:42:54.378967+00:00
+S1,FCNN_train3600h_fh168h,fcnn,,3600,168,5.0,42,,2026-11-28T23:41:27.723612+00:00
+S1,LSTM_Directa_train3600h_fh168h_Exp,lstm_direct,Exportacion,3600,168,10.0,42,,2026-11-28T21:57:06.596008+00:00
+S1,LSTM_Directa_train3600h_fh168h_Gen,lstm_direct,Generacion,3600,168,10.0,42,,2026-11-28T21:00:35.341185+00:00
+S1,LSTM_Directa_train3600h_fh168h_IGAE,lstm_direct,IGAE,3600,168,10.0,42,,2026-11-30T22:13:56.674298+00:00
+S1,LSTM_Directa_train3600h_fh168h_Imp,lstm_direct,Importacion,3600,168,10.0,42,,2026-11-29T02:00:56.102744+00:00
+S1,LSTM_Directa_train3600h_fh168h_Temp,lstm_direct,Temperatura,3600,168,10.0,42,,2026-11-29T01:07:15.607046+00:00
+S1,LSTM_Directa_train3600h_fh168h_Temp-IGAE,lstm_direct,Temperatura+IGAE,3600,168,10.0,42,,2026-11-29T02:25:15.467685+00:00
+S1,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen,lstm_direct,Temperatura+IGAE+Generacion,3600,168,10.0,42,,2026-12-01T00:04:16.489525+00:00
+S1,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen-Exp,lstm_direct,Temperatura+IGAE+Generacion+Exportacion,3600,168,10.0,42,,2026-11-28T22:26:13.580878+00:00
+S1,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,lstm_direct,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,10.0,42,,2026-12-01T00:58:04.475235+00:00
+S1,LSTM_Directa_train3600h_fh168h,lstm_direct,,3600,168,10.0,42,,2026-11-28T20:26:19.621842+00:00
+S1,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Exp,lstm_resid,Exportacion,3600,168,5.0,42,,2026-11-30T22:02:44.608703+00:00
+S1,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Gen,lstm_resid,Generacion,3600,168,5.0,42,,2026-10-26T01:30:58.714204+00:00
+S1,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_IGAE,lstm_resid,IGAE,3600,168,5.0,42,,2026-11-30T21:33:29.590515+00:00
+S1,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Imp,lstm_resid,Importacion,3600,168,5.0,42,,2026-11-28T20:10:29.208997+00:00
+S1,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp,lstm_resid,Temperatura,3600,168,5.0,42,,2026-11-28T19:56:01.202885+00:00
+S1,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE,lstm_resid,Temperatura+IGAE,3600,168,5.0,42,,2026-11-29T00:54:35.681622+00:00
+S1,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen,lstm_resid,Temperatura+IGAE+Generacion,3600,168,5.0,42,,2026-11-28T20:14:52.456813+00:00
+S1,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen-Exp,lstm_resid,Temperatura+IGAE+Generacion+Exportacion,3600,168,5.0,42,,2026-11-30T22:12:33.518936+00:00
+S1,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,lstm_resid,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,5.0,42,,2026-11-30T22:09:01.128582+00:00
+S1,LSTM_Resid_Trend_Seasonal_train3600h_fh168h,lstm_resid,,3600,168,5.0,42,,2026-11-30T17:31:05.011383+00:00
+S1,LightGBM_train3600h_fh168h_Exp,lightgbm,Exportacion,3600,168,10.0,42,88b8314,2026-11-28T00:13:35.994313+00:00
+S1,LightGBM_train3600h_fh168h_Gen,lightgbm,Generacion,3600,168,10.0,42,756bcc5,2026-11-27T23:57:41.857113+00:00
+S1,LightGBM_train3600h_fh168h_IGAE,lightgbm,IGAE,3600,168,10.0,42,756bcc5,2026-11-27T23:56:57.148984+00:00
+S1,LightGBM_train3600h_fh168h_Imp,lightgbm,Importacion,3600,168,10.0,42,88b8314,2026-11-28T00:10:46.629876+00:00
+S1,LightGBM_train3600h_fh168h_Temp,lightgbm,Temperatura,3600,168,10.0,42,756bcc5,2026-11-27T23:53:11.313913+00:00
+S1,LightGBM_train3600h_fh168h_Temp-IGAE,lightgbm,Temperatura+IGAE,3600,168,10.0,42,4d3feed,2026-11-28T00:21:08.199426+00:00
+S1,LightGBM_train3600h_fh168h_Temp-IGAE-Gen,lightgbm,Temperatura+IGAE+Generacion,3600,168,10.0,42,4d3feed,2026-11-28T00:21:20.320618+00:00
+S1,LightGBM_train3600h_fh168h_Temp-IGAE-Gen-Exp,lightgbm,Temperatura+IGAE+Generacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T00:21:55.980238+00:00
+S1,LightGBM_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,lightgbm,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T00:21:38.864105+00:00
+S1,LightGBM_train3600h_fh168h,lightgbm,,3600,168,10.0,42,756bcc5,2026-11-27T23:52:28.589279+00:00
+S1,Naive_train3600h_fh168h,naive,,3600,168,,42,7b2a0a9,2026-10-18T01:14:04.231619+00:00
+S1,Naive_Trend_train3600h_fh168h,naive_trend,,3600,168,,42,7b2a0a9,2026-10-18T01:15:35.925817+00:00
+S1,Naive_Trend_Seasonal_train3600h_fh168h,naive_trend_seasonal,,3600,168,,42,7b2a0a9,2026-10-18T01:17:14.196703+00:00
+S1,SARIMAX_train3600h_fh168h_Exp,sarimax,Exportacion,3600,168,,42,4d3feed,2026-11-28T14:34:17.426409+00:00
+S1,SARIMAX_train3600h_fh168h_Gen,sarimax,Generacion,3600,168,,42,4d3feed,2026-11-28T14:33:27.923195+00:00
+S1,SARIMAX_train3600h_fh168h_IGAE,sarimax,IGAE,3600,168,,42,4d3feed,2026-11-28T14:33:13.494289+00:00
+S1,SARIMAX_train3600h_fh168h_Imp,sarimax,Importacion,3600,168,,42,4d3feed,2026-11-28T02:22:08.544542+00:00
+S1,SARIMAX_train3600h_fh168h_Temp,sarimax,Temperatura,3600,168,,42,4d3feed,2026-11-28T14:32:56.308070+00:00
+S1,SARIMAX_train3600h_fh168h_Temp-IGAE,sarimax,Temperatura+IGAE,3600,168,,42,4d3feed,2026-11-28T14:37:30.454206+00:00
+S1,SARIMAX_train3600h_fh168h_Temp-IGAE-Gen,sarimax,Temperatura+IGAE+Generacion,3600,168,,42,8c6e8fd,2026-11-28T14:41:44.831034+00:00
+S1,SARIMAX_train3600h_fh168h_Temp-IGAE-Gen-Exp,sarimax,Temperatura+IGAE+Generacion+Exportacion,3600,168,,42,8c6e8fd,2026-11-28T14:50:16.789277+00:00
+S1,SARIMAX_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,sarimax,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,,42,8c6e8fd,2026-11-28T14:41:59.063380+00:00
+S1,SARIMAX_train3600h_fh168h,sarimax,,3600,168,,42,4d3feed,2026-11-28T02:00:08.377260+00:00
+S1,XGBoost_train3600h_fh168h_Exp,xgboost,Exportacion,3600,168,10.0,42,756bcc5,2026-11-28T00:07:00.647742+00:00
+S1,XGBoost_train3600h_fh168h_Gen,xgboost,Generacion,3600,168,10.0,42,756bcc5,2026-11-27T23:43:15.422755+00:00
+S1,XGBoost_train3600h_fh168h_IGAE,xgboost,IGAE,3600,168,10.0,42,756bcc5,2026-11-27T23:43:03.278609+00:00
+S1,XGBoost_train3600h_fh168h_Imp,xgboost,Importacion,3600,168,10.0,42,756bcc5,2026-11-28T00:06:47.067832+00:00
+S1,XGBoost_train3600h_fh168h_Temp,xgboost,Temperatura,3600,168,10.0,42,756bcc5,2026-11-27T23:42:50.651260+00:00
+S1,XGBoost_train3600h_fh168h_Temp-IGAE,xgboost,Temperatura+IGAE,3600,168,10.0,42,756bcc5,2026-11-27T23:47:09.000119+00:00
+S1,XGBoost_train3600h_fh168h_Temp-IGAE-Gen,xgboost,Temperatura+IGAE+Generacion,3600,168,10.0,42,756bcc5,2026-11-27T23:48:24.758780+00:00
+S1,XGBoost_train3600h_fh168h_Temp-IGAE-Gen-Exp,xgboost,Temperatura+IGAE+Generacion+Exportacion,3600,168,10.0,42,88b8314,2026-11-28T00:07:30.824456+00:00
+S1,XGBoost_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,xgboost,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,10.0,42,88b8314,2026-11-28T00:07:18.755256+00:00
+S1,XGBoost_train3600h_fh168h,xgboost,,3600,168,10.0,42,756bcc5,2026-11-27T23:42:36.747110+00:00
+S2,AR_train3600h_fh168h,ar,,3600,168,,42,f49a305,2026-10-18T01:51:51.028370+00:00
+S2,AR_Resid_Trend_Seasonal_train3600h_fh168h,ar_resid_trend_seasonal,,3600,168,,42,f49a305,2026-10-18T01:43:12.753463+00:00
+S2,Ensemble_STL_train3600h_fh168h_Exp,ensemble_stl,Exportacion,3600,168,5.0,42,,2026-11-29T06:16:09.923702+00:00
+S2,Ensemble_STL_train3600h_fh168h_Gen,ensemble_stl,Generacion,3600,168,5.0,42,,2026-10-26T02:18:04.414690+00:00
+S2,Ensemble_STL_train3600h_fh168h_IGAE,ensemble_stl,IGAE,3600,168,5.0,42,,2026-11-29T05:47:27.418165+00:00
+S2,Ensemble_STL_train3600h_fh168h_Imp,ensemble_stl,Importacion,3600,168,5.0,42,,2026-11-30T21:39:08.640507+00:00
+S2,Ensemble_STL_train3600h_fh168h_Temp,ensemble_stl,Temperatura,3600,168,5.0,42,,2026-11-30T21:33:51.941920+00:00
+S2,Ensemble_STL_train3600h_fh168h_Temp-IGAE,ensemble_stl,Temperatura+IGAE,3600,168,5.0,42,,2026-12-01T20:15:07.922169+00:00
+S2,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen,ensemble_stl,Temperatura+IGAE+Generacion,3600,168,5.0,42,,2026-11-30T21:48:16.423648+00:00
+S2,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen-Exp,ensemble_stl,Temperatura+IGAE+Generacion+Exportacion,3600,168,5.0,42,,2026-11-29T06:31:13.301085+00:00
+S2,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,ensemble_stl,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,5.0,42,,2026-12-01T20:17:50.341370+00:00
+S2,Ensemble_STL_train3600h_fh168h,ensemble_stl,,3600,168,5.0,42,,2026-12-01T18:40:34.057054+00:00
+S2,FCNN_train3600h_fh168h_Exp,fcnn,Exportacion,3600,168,5.0,42,,2026-12-01T02:27:42.689614+00:00
+S2,FCNN_train3600h_fh168h_Gen,fcnn,Generacion,3600,168,5.0,42,,2026-10-25T00:33:29.882367+00:00
+S2,FCNN_train3600h_fh168h_IGAE,fcnn,IGAE,3600,168,5.0,42,,2026-12-01T01:55:15.365678+00:00
+S2,FCNN_train3600h_fh168h_Imp,fcnn,Importacion,3600,168,5.0,42,,2026-11-29T00:50:58.658925+00:00
+S2,FCNN_train3600h_fh168h_Temp,fcnn,Temperatura,3600,168,5.0,42,,2026-11-29T05:25:43.092462+00:00
+S2,FCNN_train3600h_fh168h_Temp-IGAE,fcnn,Temperatura+IGAE,3600,168,5.0,42,,2026-11-29T01:02:20.463711+00:00
+S2,FCNN_train3600h_fh168h_Temp-IGAE-Gen,fcnn,Temperatura+IGAE+Generacion,3600,168,5.0,42,,2026-11-29T06:07:05.659940+00:00
+S2,FCNN_train3600h_fh168h_Temp-IGAE-Gen-Exp,fcnn,Temperatura+IGAE+Generacion+Exportacion,3600,168,5.0,42,,2026-12-01T02:50:57.822485+00:00
+S2,FCNN_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,fcnn,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,5.0,42,,2026-12-01T02:41:50.781575+00:00
+S2,FCNN_train3600h_fh168h,fcnn,,3600,168,5.0,42,,2026-11-29T00:23:54.391609+00:00
+S2,LSTM_Directa_train3600h_fh168h_Exp,lstm_direct,Exportacion,3600,168,10.0,42,,2026-11-30T01:12:59.680792+00:00
+S2,LSTM_Directa_train3600h_fh168h_Gen,lstm_direct,Generacion,3600,168,10.0,42,,2026-11-29T05:24:53.646017+00:00
+S2,LSTM_Directa_train3600h_fh168h_IGAE,lstm_direct,IGAE,3600,168,10.0,42,,2026-12-01T03:30:30.906058+00:00
+S2,LSTM_Directa_train3600h_fh168h_Imp,lstm_direct,Importacion,3600,168,10.0,42,,2026-11-30T00:24:25.842112+00:00
+S2,LSTM_Directa_train3600h_fh168h_Temp,lstm_direct,Temperatura,3600,168,10.0,42,,2026-11-29T23:32:01.490806+00:00
+S2,LSTM_Directa_train3600h_fh168h_Temp-IGAE,lstm_direct,Temperatura+IGAE,3600,168,10.0,42,,2026-11-30T16:38:14.276676+00:00
+S2,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen,lstm_direct,Temperatura+IGAE+Generacion,3600,168,10.0,42,,2026-12-01T15:42:59.086483+00:00
+S2,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen-Exp,lstm_direct,Temperatura+IGAE+Generacion+Exportacion,3600,168,10.0,42,,2026-11-30T17:05:24.422600+00:00
+S2,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,lstm_direct,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,10.0,42,,2026-12-01T17:59:26.713803+00:00
+S2,LSTM_Directa_train3600h_fh168h,lstm_direct,,3600,168,10.0,42,,2026-11-29T01:52:23.562102+00:00
+S2,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Exp,lstm_resid,Exportacion,3600,168,5.0,42,,2026-11-29T07:09:21.611403+00:00
+S2,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Gen,lstm_resid,Generacion,3600,168,5.0,42,,2026-10-26T02:25:22.129603+00:00
+S2,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_IGAE,lstm_resid,IGAE,3600,168,5.0,42,,2026-11-29T01:27:30.776148+00:00
+S2,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Imp,lstm_resid,Importacion,3600,168,5.0,42,,2026-11-29T06:59:43.372776+00:00
+S2,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp,lstm_resid,Temperatura,3600,168,5.0,42,,2026-11-29T06:38:08.417602+00:00
+S2,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE,lstm_resid,Temperatura+IGAE,3600,168,5.0,42,,2026-12-01T03:13:23.515503+00:00
+S2,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen,lstm_resid,Temperatura+IGAE+Generacion,3600,168,5.0,42,,2026-11-29T07:17:51.844814+00:00
+S2,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen-Exp,lstm_resid,Temperatura+IGAE+Generacion+Exportacion,3600,168,5.0,42,,2026-12-01T03:29:07.802273+00:00
+S2,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,lstm_resid,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,5.0,42,,2026-11-29T01:47:14.843218+00:00
+S2,LSTM_Resid_Trend_Seasonal_train3600h_fh168h,lstm_resid,,3600,168,5.0,42,,2026-12-01T02:54:11.222479+00:00
+S2,LightGBM_train3600h_fh168h_Exp,lightgbm,Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T00:52:24.618759+00:00
+S2,LightGBM_train3600h_fh168h_Gen,lightgbm,Generacion,3600,168,10.0,42,4d3feed,2026-11-28T00:49:54.575776+00:00
+S2,LightGBM_train3600h_fh168h_IGAE,lightgbm,IGAE,3600,168,10.0,42,4d3feed,2026-11-28T00:48:39.586468+00:00
+S2,LightGBM_train3600h_fh168h_Imp,lightgbm,Importacion,3600,168,10.0,42,4d3feed,2026-11-28T00:51:39.212132+00:00
+S2,LightGBM_train3600h_fh168h_Temp,lightgbm,Temperatura,3600,168,10.0,42,4d3feed,2026-11-28T00:46:24.677906+00:00
+S2,LightGBM_train3600h_fh168h_Temp-IGAE,lightgbm,Temperatura+IGAE,3600,168,10.0,42,4d3feed,2026-11-28T00:52:40.023957+00:00
+S2,LightGBM_train3600h_fh168h_Temp-IGAE-Gen,lightgbm,Temperatura+IGAE+Generacion,3600,168,10.0,42,4d3feed,2026-11-28T00:53:24.837831+00:00
+S2,LightGBM_train3600h_fh168h_Temp-IGAE-Gen-Exp,lightgbm,Temperatura+IGAE+Generacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T00:54:25.661504+00:00
+S2,LightGBM_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,lightgbm,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T00:53:40.512170+00:00
+S2,LightGBM_train3600h_fh168h,lightgbm,,3600,168,10.0,42,4d3feed,2026-11-28T00:45:37.655275+00:00
+S2,Naive_train3600h_fh168h,naive,,3600,168,,42,f49a305,2026-10-18T01:33:06.805285+00:00
+S2,Naive_Trend_train3600h_fh168h,naive_trend,,3600,168,,42,f49a305,2026-10-18T01:35:18.053640+00:00
+S2,Naive_Trend_Seasonal_train3600h_fh168h,naive_trend_seasonal,,3600,168,,42,f49a305,2026-10-18T01:37:26.058150+00:00
+S2,SARIMAX_train3600h_fh168h_Exp,sarimax,Exportacion,3600,168,,42,8c6e8fd,2026-11-28T19:34:26.391981+00:00
+S2,SARIMAX_train3600h_fh168h_Gen,sarimax,Generacion,3600,168,,42,8c6e8fd,2026-11-28T19:16:54.027022+00:00
+S2,SARIMAX_train3600h_fh168h_IGAE,sarimax,IGAE,3600,168,,42,8c6e8fd,2026-11-28T18:58:01.910972+00:00
+S2,SARIMAX_train3600h_fh168h_Imp,sarimax,Importacion,3600,168,,42,8c6e8fd,2026-11-28T19:25:40.036485+00:00
+S2,SARIMAX_train3600h_fh168h_Temp,sarimax,Temperatura,3600,168,,42,8c6e8fd,2026-11-28T15:15:20.422014+00:00
+S2,SARIMAX_train3600h_fh168h_Temp-IGAE,sarimax,Temperatura+IGAE,3600,168,,42,8c6e8fd,2026-11-28T19:38:10.355086+00:00
+S2,SARIMAX_train3600h_fh168h_Temp-IGAE-Gen,sarimax,Temperatura+IGAE+Generacion,3600,168,,42,8c6e8fd,2026-11-28T19:44:55.441907+00:00
+S2,SARIMAX_train3600h_fh168h_Temp-IGAE-Gen-Exp,sarimax,Temperatura+IGAE+Generacion+Exportacion,3600,168,,42,8c6e8fd,2026-11-28T19:56:55.517665+00:00
+S2,SARIMAX_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,sarimax,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,,42,8c6e8fd,2026-11-28T19:50:10.357525+00:00
+S2,SARIMAX_train3600h_fh168h,sarimax,,3600,168,,42,8c6e8fd,2026-11-28T15:10:29.123187+00:00
+S2,XGBoost_train3600h_fh168h_Exp,xgboost,Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T00:36:52.581655+00:00
+S2,XGBoost_train3600h_fh168h_Gen,xgboost,Generacion,3600,168,10.0,42,4d3feed,2026-11-28T00:25:52.646527+00:00
+S2,XGBoost_train3600h_fh168h_IGAE,xgboost,IGAE,3600,168,10.0,42,4d3feed,2026-11-28T00:25:09.059023+00:00
+S2,XGBoost_train3600h_fh168h_Imp,xgboost,Importacion,3600,168,10.0,42,4d3feed,2026-11-28T00:36:07.873149+00:00
+S2,XGBoost_train3600h_fh168h_Temp,xgboost,Temperatura,3600,168,10.0,42,4d3feed,2026-11-28T00:24:25.362591+00:00
+S2,XGBoost_train3600h_fh168h_Temp-IGAE,xgboost,Temperatura+IGAE,3600,168,10.0,42,4d3feed,2026-11-28T00:37:37.489545+00:00
+S2,XGBoost_train3600h_fh168h_Temp-IGAE-Gen,xgboost,Temperatura+IGAE+Generacion,3600,168,10.0,42,4d3feed,2026-11-28T00:38:23.654466+00:00
+S2,XGBoost_train3600h_fh168h_Temp-IGAE-Gen-Exp,xgboost,Temperatura+IGAE+Generacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T00:43:23.312200+00:00
+S2,XGBoost_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,xgboost,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T00:41:08.280442+00:00
+S2,XGBoost_train3600h_fh168h,xgboost,,3600,168,10.0,42,4d3feed,2026-11-28T00:23:11.231408+00:00
+S3,AR_train3600h_fh168h,ar,,3600,168,,42,f49a305,2026-10-18T02:15:05.135611+00:00
+S3,AR_Resid_Trend_Seasonal_train3600h_fh168h,ar_resid_trend_seasonal,,3600,168,,42,f49a305,2026-10-18T02:06:35.828441+00:00
+S3,Ensemble_STL_train3600h_fh168h_Exp,ensemble_stl,Exportacion,3600,168,5.0,42,,2026-12-01T03:40:26.319566+00:00
+S3,Ensemble_STL_train3600h_fh168h_Gen,ensemble_stl,Generacion,3600,168,5.0,42,,2026-10-26T16:25:58.706482+00:00
+S3,Ensemble_STL_train3600h_fh168h_IGAE,ensemble_stl,IGAE,3600,168,5.0,42,,2026-12-01T03:17:21.253826+00:00
+S3,Ensemble_STL_train3600h_fh168h_Imp,ensemble_stl,Importacion,3600,168,5.0,42,,2026-11-29T19:02:00.628154+00:00
+S3,Ensemble_STL_train3600h_fh168h_Temp,ensemble_stl,Temperatura,3600,168,5.0,42,,2026-12-02T01:04:24.973008+00:00
+S3,Ensemble_STL_train3600h_fh168h_Temp-IGAE,ensemble_stl,Temperatura+IGAE,3600,168,5.0,42,,2026-11-29T19:13:37.736706+00:00
+S3,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen,ensemble_stl,Temperatura+IGAE+Generacion,3600,168,5.0,42,,2026-12-02T01:31:40.695476+00:00
+S3,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen-Exp,ensemble_stl,Temperatura+IGAE+Generacion+Exportacion,3600,168,5.0,42,,2026-12-02T01:58:15.519713+00:00
+S3,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,ensemble_stl,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,5.0,42,,2026-12-01T03:54:08.600911+00:00
+S3,Ensemble_STL_train3600h_fh168h,ensemble_stl,,3600,168,5.0,42,,2026-11-29T18:30:47.487604+00:00
+S3,FCNN_train3600h_fh168h_Exp,fcnn,Exportacion,3600,168,5.0,42,,2026-11-29T06:58:48.721497+00:00
+S3,FCNN_train3600h_fh168h_Gen,fcnn,Generacion,3600,168,5.0,42,,2026-10-26T04:06:47.525865+00:00
+S3,FCNN_train3600h_fh168h_IGAE,fcnn,IGAE,3600,168,5.0,42,,2026-11-30T22:15:49.402549+00:00
+S3,FCNN_train3600h_fh168h_Imp,fcnn,Importacion,3600,168,5.0,42,,2026-11-30T22:38:02.765800+00:00
+S3,FCNN_train3600h_fh168h_Temp,fcnn,Temperatura,3600,168,5.0,42,,2026-11-29T06:35:03.851914+00:00
+S3,FCNN_train3600h_fh168h_Temp-IGAE,fcnn,Temperatura+IGAE,3600,168,5.0,42,,2026-12-01T20:56:53.188026+00:00
+S3,FCNN_train3600h_fh168h_Temp-IGAE-Gen,fcnn,Temperatura+IGAE+Generacion,3600,168,5.0,42,,2026-11-29T07:13:58.185852+00:00
+S3,FCNN_train3600h_fh168h_Temp-IGAE-Gen-Exp,fcnn,Temperatura+IGAE+Generacion+Exportacion,3600,168,5.0,42,,2026-11-29T07:46:22.673035+00:00
+S3,FCNN_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,fcnn,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,5.0,42,,2026-11-29T07:37:07.169043+00:00
+S3,FCNN_train3600h_fh168h,fcnn,,3600,168,5.0,42,,2026-12-01T20:28:27.179061+00:00
+S3,LSTM_Directa_train3600h_fh168h_Exp,lstm_direct,Exportacion,3600,168,10.0,42,,2026-12-01T22:57:51.968626+00:00
+S3,LSTM_Directa_train3600h_fh168h_Gen,lstm_direct,Generacion,3600,168,10.0,42,,2026-11-29T17:11:54.172121+00:00
+S3,LSTM_Directa_train3600h_fh168h_IGAE,lstm_direct,IGAE,3600,168,10.0,42,,2026-12-01T21:59:08.302266+00:00
+S3,LSTM_Directa_train3600h_fh168h_Imp,lstm_direct,Importacion,3600,168,10.0,42,,2026-11-29T18:08:16.530992+00:00
+S3,LSTM_Directa_train3600h_fh168h_Temp,lstm_direct,Temperatura,3600,168,10.0,42,,2026-11-30T23:06:32.156487+00:00
+S3,LSTM_Directa_train3600h_fh168h_Temp-IGAE,lstm_direct,Temperatura+IGAE,3600,168,10.0,42,,2026-12-01T00:53:07.312824+00:00
+S3,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen,lstm_direct,Temperatura+IGAE+Generacion,3600,168,10.0,42,,2026-12-02T00:06:05.147178+00:00
+S3,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen-Exp,lstm_direct,Temperatura+IGAE+Generacion+Exportacion,3600,168,10.0,42,,2026-12-02T00:51:46.607902+00:00
+S3,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,lstm_direct,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,10.0,42,,2026-12-01T02:31:16.756261+00:00
+S3,LSTM_Directa_train3600h_fh168h,lstm_direct,,3600,168,10.0,42,,2026-11-29T16:37:49.116217+00:00
+S3,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Exp,lstm_resid,Exportacion,3600,168,5.0,42,,2026-12-01T21:39:28.383329+00:00
+S3,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Gen,lstm_resid,Generacion,3600,168,5.0,42,,2026-10-26T14:01:55.359198+00:00
+S3,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_IGAE,lstm_resid,IGAE,3600,168,5.0,42,,2026-11-30T22:46:00.706695+00:00
+S3,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Imp,lstm_resid,Importacion,3600,168,5.0,42,,2026-12-01T21:34:56.132670+00:00
+S3,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp,lstm_resid,Temperatura,3600,168,5.0,42,,2026-12-01T21:21:02.680558+00:00
+S3,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE,lstm_resid,Temperatura+IGAE,3600,168,5.0,42,,2026-11-29T08:03:20.226521+00:00
+S3,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen,lstm_resid,Temperatura+IGAE+Generacion,3600,168,5.0,42,,2026-12-01T21:46:19.388411+00:00
+S3,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen-Exp,lstm_resid,Temperatura+IGAE+Generacion+Exportacion,3600,168,5.0,42,,2026-11-29T08:16:45.729427+00:00
+S3,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,lstm_resid,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,5.0,42,,2026-11-30T23:01:24.976973+00:00
+S3,LSTM_Resid_Trend_Seasonal_train3600h_fh168h,lstm_resid,,3600,168,5.0,42,,2026-11-29T07:49:30.883972+00:00
+S3,LightGBM_train3600h_fh168h_Exp,lightgbm,Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T01:22:55.760327+00:00
+S3,LightGBM_train3600h_fh168h_Gen,lightgbm,Generacion,3600,168,10.0,42,4d3feed,2026-11-28T01:20:24.842021+00:00
+S3,LightGBM_train3600h_fh168h_IGAE,lightgbm,IGAE,3600,168,10.0,42,4d3feed,2026-11-28T01:19:10.568495+00:00
+S3,LightGBM_train3600h_fh168h_Imp,lightgbm,Importacion,3600,168,10.0,42,4d3feed,2026-11-28T01:22:10.169196+00:00
+S3,LightGBM_train3600h_fh168h_Temp,lightgbm,Temperatura,3600,168,10.0,42,4d3feed,2026-11-28T01:16:54.854446+00:00
+S3,LightGBM_train3600h_fh168h_Temp-IGAE,lightgbm,Temperatura+IGAE,3600,168,10.0,42,4d3feed,2026-11-28T01:23:37.756064+00:00
+S3,LightGBM_train3600h_fh168h_Temp-IGAE-Gen,lightgbm,Temperatura+IGAE+Generacion,3600,168,10.0,42,4d3feed,2026-11-28T01:23:53.729358+00:00
+S3,LightGBM_train3600h_fh168h_Temp-IGAE-Gen-Exp,lightgbm,Temperatura+IGAE+Generacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T01:24:56.350195+00:00
+S3,LightGBM_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,lightgbm,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T01:24:11.103058+00:00
+S3,LightGBM_train3600h_fh168h,lightgbm,,3600,168,10.0,42,4d3feed,2026-11-28T01:16:08.379075+00:00
+S3,Naive_train3600h_fh168h,naive,,3600,168,,42,f49a305,2026-10-18T01:56:43.669825+00:00
+S3,Naive_Trend_train3600h_fh168h,naive_trend,,3600,168,,42,f49a305,2026-10-18T01:58:50.795725+00:00
+S3,Naive_Trend_Seasonal_train3600h_fh168h,naive_trend_seasonal,,3600,168,,42,f49a305,2026-10-18T02:00:54.512625+00:00
+S3,SARIMAX_train3600h_fh168h_Exp,sarimax,Exportacion,3600,168,,42,8c6e8fd,2026-11-28T21:36:56.097115+00:00
+S3,SARIMAX_train3600h_fh168h_Gen,sarimax,Generacion,3600,168,,42,8c6e8fd,2026-11-28T21:11:55.469726+00:00
+S3,SARIMAX_train3600h_fh168h_IGAE,sarimax,IGAE,3600,168,,42,8c6e8fd,2026-11-28T20:45:40.776077+00:00
+S3,SARIMAX_train3600h_fh168h_Imp,sarimax,Importacion,3600,168,,42,8c6e8fd,2026-11-28T21:32:41.381437+00:00
+S3,SARIMAX_train3600h_fh168h_Temp,sarimax,Temperatura,3600,168,,42,8c6e8fd,2026-11-28T20:44:25.948796+00:00
+S3,SARIMAX_train3600h_fh168h_Temp-IGAE,sarimax,Temperatura+IGAE,3600,168,,42,8c6e8fd,2026-11-28T21:37:41.037995+00:00
+S3,SARIMAX_train3600h_fh168h_Temp-IGAE-Gen,sarimax,Temperatura+IGAE+Generacion,3600,168,,42,8c6e8fd,2026-11-28T21:46:26.564585+00:00
+S3,SARIMAX_train3600h_fh168h_Temp-IGAE-Gen-Exp,sarimax,Temperatura+IGAE+Generacion+Exportacion,3600,168,,42,8c6e8fd,2026-11-28T21:54:55.916486+00:00
+S3,SARIMAX_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,sarimax,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,,42,8c6e8fd,2026-11-28T21:54:40.388799+00:00
+S3,SARIMAX_train3600h_fh168h,sarimax,,3600,168,,42,8c6e8fd,2026-11-28T20:20:40.697502+00:00
+S3,XGBoost_train3600h_fh168h_Exp,xgboost,Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T01:08:23.139678+00:00
+S3,XGBoost_train3600h_fh168h_Gen,xgboost,Generacion,3600,168,10.0,42,4d3feed,2026-11-28T00:56:53.272737+00:00
+S3,XGBoost_train3600h_fh168h_IGAE,xgboost,IGAE,3600,168,10.0,42,4d3feed,2026-11-28T00:56:36.868026+00:00
+S3,XGBoost_train3600h_fh168h_Imp,xgboost,Importacion,3600,168,10.0,42,4d3feed,2026-11-28T01:07:38.403933+00:00
+S3,XGBoost_train3600h_fh168h_Temp,xgboost,Temperatura,3600,168,10.0,42,4d3feed,2026-11-28T00:55:53.655702+00:00
+S3,XGBoost_train3600h_fh168h_Temp-IGAE,xgboost,Temperatura+IGAE,3600,168,10.0,42,4d3feed,2026-11-28T01:09:07.471399+00:00
+S3,XGBoost_train3600h_fh168h_Temp-IGAE-Gen,xgboost,Temperatura+IGAE+Generacion,3600,168,10.0,42,4d3feed,2026-11-28T01:09:23.063284+00:00
+S3,XGBoost_train3600h_fh168h_Temp-IGAE-Gen-Exp,xgboost,Temperatura+IGAE+Generacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T01:14:23.450938+00:00
+S3,XGBoost_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,xgboost,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T01:12:08.349112+00:00
+S3,XGBoost_train3600h_fh168h,xgboost,,3600,168,10.0,42,4d3feed,2026-11-28T00:55:39.882842+00:00
+S4,AR_train3600h_fh168h,ar,,3600,168,,42,228e482,2026-10-18T01:03:51.486783+00:00
+S4,AR_Resid_Trend_Seasonal_train3600h_fh168h,ar_resid_trend_seasonal,,3600,168,,42,228e482,2026-10-18T01:00:09.387954+00:00
+S4,Ensemble_STL_train3600h_fh168h_Exp,ensemble_stl,Exportacion,3600,168,5.0,42,,2026-12-02T07:21:04.736763+00:00
+S4,Ensemble_STL_train3600h_fh168h_Gen,ensemble_stl,Generacion,3600,168,5.0,42,,2026-10-26T15:10:11.893085+00:00
+S4,Ensemble_STL_train3600h_fh168h_IGAE,ensemble_stl,IGAE,3600,168,5.0,42,,2026-12-02T06:42:48.315043+00:00
+S4,Ensemble_STL_train3600h_fh168h_Imp,ensemble_stl,Importacion,3600,168,5.0,42,,2026-12-02T07:10:12.412363+00:00
+S4,Ensemble_STL_train3600h_fh168h_Temp,ensemble_stl,Temperatura,3600,168,5.0,42,,2026-11-29T23:50:16.703728+00:00
+S4,Ensemble_STL_train3600h_fh168h_Temp-IGAE,ensemble_stl,Temperatura+IGAE,3600,168,5.0,42,,2026-12-02T01:25:17.881814+00:00
+S4,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen,ensemble_stl,Temperatura+IGAE+Generacion,3600,168,5.0,42,,2026-11-30T01:06:50.920615+00:00
+S4,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen-Exp,ensemble_stl,Temperatura+IGAE+Generacion+Exportacion,3600,168,5.0,42,,2026-12-02T02:00:40.024950+00:00
+S4,Ensemble_STL_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,ensemble_stl,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,5.0,42,,2026-11-30T01:22:44.084076+00:00
+S4,Ensemble_STL_train3600h_fh168h,ensemble_stl,,3600,168,5.0,42,,2026-12-02T01:23:19.032984+00:00
+S4,FCNN_train3600h_fh168h_Exp,fcnn,Exportacion,3600,168,5.0,42,,2026-12-01T16:02:20.357920+00:00
+S4,FCNN_train3600h_fh168h_Gen,fcnn,Generacion,3600,168,5.0,42,,2026-10-19T03:11:51.221195+00:00
+S4,FCNN_train3600h_fh168h_IGAE,fcnn,IGAE,3600,168,5.0,42,,2026-11-29T19:39:44.030762+00:00
+S4,FCNN_train3600h_fh168h_Imp,fcnn,Importacion,3600,168,5.0,42,,2026-12-02T02:27:33.569890+00:00
+S4,FCNN_train3600h_fh168h_Temp,fcnn,Temperatura,3600,168,5.0,42,,2026-12-02T02:01:38.797886+00:00
+S4,FCNN_train3600h_fh168h_Temp-IGAE,fcnn,Temperatura+IGAE,3600,168,5.0,42,,2026-12-01T16:15:49.599027+00:00
+S4,FCNN_train3600h_fh168h_Temp-IGAE-Gen,fcnn,Temperatura+IGAE+Generacion,3600,168,5.0,42,,2026-12-02T02:39:33.765574+00:00
+S4,FCNN_train3600h_fh168h_Temp-IGAE-Gen-Exp,fcnn,Temperatura+IGAE+Generacion+Exportacion,3600,168,5.0,42,,2026-12-01T16:50:18.679774+00:00
+S4,FCNN_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,fcnn,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,5.0,42,,2026-12-01T16:40:01.781131+00:00
+S4,FCNN_train3600h_fh168h,fcnn,,3600,168,5.0,42,,2026-12-01T15:30:46.229739+00:00
+S4,LSTM_Directa_train3600h_fh168h_Exp,lstm_direct,Exportacion,3600,168,10.0,42,,2026-11-29T22:25:43.265259+00:00
+S4,LSTM_Directa_train3600h_fh168h_Gen,lstm_direct,Generacion,3600,168,10.0,42,,2026-11-29T21:31:49.086759+00:00
+S4,LSTM_Directa_train3600h_fh168h_IGAE,lstm_direct,IGAE,3600,168,10.0,42,,2026-12-02T04:51:29.001634+00:00
+S4,LSTM_Directa_train3600h_fh168h_Imp,lstm_direct,Importacion,3600,168,10.0,42,,2026-12-02T04:58:01.493358+00:00
+S4,LSTM_Directa_train3600h_fh168h_Temp,lstm_direct,Temperatura,3600,168,10.0,42,,2026-12-01T20:09:18.923824+00:00
+S4,LSTM_Directa_train3600h_fh168h_Temp-IGAE,lstm_direct,Temperatura+IGAE,3600,168,10.0,42,,2026-12-01T22:14:38.649690+00:00
+S4,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen,lstm_direct,Temperatura+IGAE+Generacion,3600,168,10.0,42,,2026-12-02T05:18:22.429624+00:00
+S4,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen-Exp,lstm_direct,Temperatura+IGAE+Generacion+Exportacion,3600,168,10.0,42,,2026-11-29T23:37:51.802342+00:00
+S4,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,lstm_direct,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,10.0,42,,2026-11-29T22:55:11.597040+00:00
+S4,LSTM_Directa_train3600h_fh168h,lstm_direct,,3600,168,10.0,42,,2026-11-29T20:59:42.115901+00:00
+S4,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Exp,lstm_resid,Exportacion,3600,168,5.0,42,,2026-12-01T17:11:50.191170+00:00
+S4,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Gen,lstm_resid,Generacion,3600,168,5.0,42,,2026-10-20T21:54:17.665477+00:00
+S4,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_IGAE,lstm_resid,IGAE,3600,168,5.0,42,,2026-12-02T03:03:42.028108+00:00
+S4,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Imp,lstm_resid,Importacion,3600,168,5.0,42,,2026-11-29T20:21:38.519067+00:00
+S4,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp,lstm_resid,Temperatura,3600,168,5.0,42,,2026-11-29T20:05:13.291950+00:00
+S4,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE,lstm_resid,Temperatura+IGAE,3600,168,5.0,42,,2026-12-01T17:21:47.419605+00:00
+S4,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen,lstm_resid,Temperatura+IGAE+Generacion,3600,168,5.0,42,,2026-11-29T20:27:26.598928+00:00
+S4,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen-Exp,lstm_resid,Temperatura+IGAE+Generacion+Exportacion,3600,168,5.0,42,,2026-12-01T20:07:55.431523+00:00
+S4,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,lstm_resid,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,5.0,42,,2026-12-02T03:18:27.455631+00:00
+S4,LSTM_Resid_Trend_Seasonal_train3600h_fh168h,lstm_resid,,3600,168,5.0,42,,2026-12-01T16:53:22.643717+00:00
+S4,LightGBM_train3600h_fh168h_Exp,lightgbm,Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T01:54:54.297889+00:00
+S4,LightGBM_train3600h_fh168h_Gen,lightgbm,Generacion,3600,168,10.0,42,4d3feed,2026-11-28T01:53:23.511132+00:00
+S4,LightGBM_train3600h_fh168h_IGAE,lightgbm,IGAE,3600,168,10.0,42,4d3feed,2026-11-28T01:51:15.096823+00:00
+S4,LightGBM_train3600h_fh168h_Imp,lightgbm,Importacion,3600,168,10.0,42,4d3feed,2026-11-28T01:54:11.389518+00:00
+S4,LightGBM_train3600h_fh168h_Temp,lightgbm,Temperatura,3600,168,10.0,42,4d3feed,2026-11-28T01:48:25.295241+00:00
+S4,LightGBM_train3600h_fh168h_Temp-IGAE,lightgbm,Temperatura+IGAE,3600,168,10.0,42,4d3feed,2026-11-28T01:56:42.487892+00:00
+S4,LightGBM_train3600h_fh168h_Temp-IGAE-Gen,lightgbm,Temperatura+IGAE+Generacion,3600,168,10.0,42,4d3feed,2026-11-28T01:56:56.083951+00:00
+S4,LightGBM_train3600h_fh168h_Temp-IGAE-Gen-Exp,lightgbm,Temperatura+IGAE+Generacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T01:58:54.115812+00:00
+S4,LightGBM_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,lightgbm,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T01:58:09.368095+00:00
+S4,LightGBM_train3600h_fh168h,lightgbm,,3600,168,10.0,42,4d3feed,2026-11-28T01:47:38.687852+00:00
+S4,Naive_train3600h_fh168h,naive,,3600,168,,42,228e482,2026-10-18T00:57:10.035243+00:00
+S4,Naive_Trend_train3600h_fh168h,naive_trend,,3600,168,,42,228e482,2026-10-18T00:57:40.889273+00:00
+S4,Naive_Trend_Seasonal_train3600h_fh168h,naive_trend_seasonal,,3600,168,,42,228e482,2026-10-18T00:58:11.026913+00:00
+S4,SARIMAX_train3600h_fh168h_Exp,sarimax,Exportacion,3600,168,,42,8c6e8fd,2026-11-28T23:52:30.774876+00:00
+S4,SARIMAX_train3600h_fh168h_Gen,sarimax,Generacion,3600,168,,42,8c6e8fd,2026-11-28T23:23:03.999915+00:00
+S4,SARIMAX_train3600h_fh168h_IGAE,sarimax,IGAE,3600,168,,42,8c6e8fd,2026-11-28T22:46:14.407192+00:00
+S4,SARIMAX_train3600h_fh168h_Imp,sarimax,Importacion,3600,168,,42,8c6e8fd,2026-11-28T23:36:19.642565+00:00
+S4,SARIMAX_train3600h_fh168h_Temp,sarimax,Temperatura,3600,168,,42,8c6e8fd,2026-11-28T22:44:59.336865+00:00
+S4,SARIMAX_train3600h_fh168h_Temp-IGAE,sarimax,Temperatura+IGAE,3600,168,,42,8c6e8fd,2026-11-28T23:52:45.917443+00:00
+S4,SARIMAX_train3600h_fh168h_Temp-IGAE-Gen,sarimax,Temperatura+IGAE+Generacion,3600,168,,42,8c6e8fd,2026-11-28T23:53:03.110950+00:00
+S4,SARIMAX_train3600h_fh168h_Temp-IGAE-Gen-Exp,sarimax,Temperatura+IGAE+Generacion+Exportacion,3600,168,,42,8c6e8fd,2026-11-29T00:05:33.378243+00:00
+S4,SARIMAX_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,sarimax,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,,42,8c6e8fd,2026-11-29T00:00:20.080212+00:00
+S4,SARIMAX_train3600h_fh168h,sarimax,,3600,168,,42,8c6e8fd,2026-11-28T22:21:44.384197+00:00
+S4,XGBoost_train3600h_fh168h_Exp,xgboost,Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T01:38:53.530174+00:00
+S4,XGBoost_train3600h_fh168h_Gen,xgboost,Generacion,3600,168,10.0,42,4d3feed,2026-11-28T01:27:53.533054+00:00
+S4,XGBoost_train3600h_fh168h_IGAE,xgboost,IGAE,3600,168,10.0,42,4d3feed,2026-11-28T01:27:08.877521+00:00
+S4,XGBoost_train3600h_fh168h_Imp,xgboost,Importacion,3600,168,10.0,42,4d3feed,2026-11-28T01:38:08.681728+00:00
+S4,XGBoost_train3600h_fh168h_Temp,xgboost,Temperatura,3600,168,10.0,42,4d3feed,2026-11-28T01:26:25.881953+00:00
+S4,XGBoost_train3600h_fh168h_Temp-IGAE,xgboost,Temperatura+IGAE,3600,168,10.0,42,4d3feed,2026-11-28T01:39:37.490739+00:00
+S4,XGBoost_train3600h_fh168h_Temp-IGAE-Gen,xgboost,Temperatura+IGAE+Generacion,3600,168,10.0,42,4d3feed,2026-11-28T01:39:53.450661+00:00
+S4,XGBoost_train3600h_fh168h_Temp-IGAE-Gen-Exp,xgboost,Temperatura+IGAE+Generacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T01:45:23.598272+00:00
+S4,XGBoost_train3600h_fh168h_Temp-IGAE-Gen-Imp-Exp,xgboost,Temperatura+IGAE+Generacion+Importacion+Exportacion,3600,168,10.0,42,4d3feed,2026-11-28T01:43:08.815393+00:00
+S4,XGBoost_train3600h_fh168h,xgboost,,3600,168,10.0,42,4d3feed,2026-11-28T01:26:10.448261+00:00

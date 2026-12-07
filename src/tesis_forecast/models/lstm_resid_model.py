@@ -375,7 +375,8 @@ def merge_exogenas(region, exogenas_globales, exog_cols, data_dir):
         dfs.append(_normalizar_exogena(pd.read_csv(ruta), variable))
 
     if len(dfs) == 0:
-        raise ValueError("No hay exogenas activas.")
+        # Sin exogenas (corrida de referencia, 27/11/2026): solo rezagos del residuo.
+        return pd.DataFrame({"datetime": pd.Series([], dtype="datetime64[ns]")})
 
     exog_df = dfs[0]
     for aux in dfs[1:]:
@@ -527,6 +528,7 @@ def tunear_lstm(train_component, nombre_serie, exog_train, n_trials, output_dir,
         study_name=f"{nombre_serie}_LSTM_resid_EXOG_ALL",
         storage=f"sqlite:///{db_path}",
         load_if_exists=True,
+        sampler=optuna.samplers.TPESampler(seed=SEED),
     )
 
     completed = len([t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE])

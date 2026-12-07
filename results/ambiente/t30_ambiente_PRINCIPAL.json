@@ -1,0 +1,27 @@
+{
+  "trabajador": "PRINCIPAL",
+  "registrado_utc": "2026-12-06T19:20:27+00:00",
+  "commit": "5ffbc12",
+  "plataforma": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "gpu": null,
+  "versiones": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0",
+    "keras": "3.13.2",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "statsmodels": "0.15.0",
+    "optuna": "5.1.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.6.0",
+    "sklearn": "1.6.1"
+  },
+  "datos": {
+    "ok": true,
+    "archivos_referencia": 34,
+    "coinciden": 34,
+    "distintos": [],
+    "faltan": []
+  }
+}

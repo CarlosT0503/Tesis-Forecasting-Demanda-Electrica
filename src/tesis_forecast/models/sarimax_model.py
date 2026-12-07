@@ -37,6 +37,33 @@ xgboost_model.py / lstm_direct.py:
 
 Todo lo demas -- formulas de metricas, arquitectura SARIMAX, construccion
 de exogenas futuras -- es una copia literal de la celda 62.
+
+Cambios del 27/11/2026:
+  - Orden (1,1,0)x(1,0,0,168) en lugar de (1,1,1)x(1,0,1,168). Identificacion
+    sobre la demanda sin exogenas (notebook ARIMA_y_SARIMA_y_tambien_AR,
+    celdas 52/54/55): d=1 por ADF y KPSS, D=0 por OCSB con s=168, p=1 y P=1
+    por la autocorrelacion parcial (corte tras el retraso 1 y pico en 168);
+    la autocorrelacion decae poco a poco (sin corte), por lo que q=0 y Q=0.
+    s=168 porque SARIMA admite un solo periodo y 168 h compara la misma hora
+    del mismo dia de la semana (separa dias laborables y fin de semana).
+  - Entrenamiento por defecto de 3600 h (5 meses), igual que el resto de los
+    modelos.
+  - `fit(..., cov_type="none")`: no se calcula la covarianza de los
+    parametros (errores estandar), que el pipeline nunca usa. El pronostico
+    es identico bit a bit (medido el 26/11/2026) y el ajuste ~18 % mas rapido.
+  - `exog_cols=[]` permitido: SARIMA sin exogenas (referencia "sin exogenas").
+
+Cambio del 28/11/2026 (velocidad, mismo modelo):
+  - Con exogenas, statsmodels suma X*beta como intercepto que cambia en cada
+    hora; eso le impide reconocer que el filtro de Kalman se estabiliza (con
+    s=168 el estado tiene ~170 componentes) y recalcula la covarianza completa
+    en las 3600 horas. `_SARIMAXRapido` resta X*beta de la demanda en lugar de
+    sumarlo como intercepto: es la misma verosimilitud (regresion con errores
+    SARIMA), pero el sistema queda invariante y el filtro se estabiliza igual
+    que sin exogenas. Solo se usa para estimar los parametros; el pronostico se
+    hace con el SARIMAX normal en esos parametros. Medido en S1 (BCA y CEN,
+    temperatura): mismas iteraciones, misma log-verosimilitud, mismo AIC y
+    MAPE, pronosticos con diferencia maxima de 3e-6 MWh; ~4 veces mas rapido.
 """
 
 import os
@@ -54,14 +81,14 @@ from ..checkpoint import cargar_checkpoint_regiones, precargar_en_acumulador
 # =========================================================
 
 FORECAST_HORIZON_DEFAULT = 24 * 7        # 168 horas (celda 62: TEST_HORIZON)
-TRAIN_LAST_HOURS_DEFAULT = 24 * 30 * 2   # 1440 horas = 2 meses
+TRAIN_LAST_HOURS_DEFAULT = 24 * 30 * 5   # 3600 horas = 5 meses (antes 1440 h = 2 meses)
 
 COL_FECHA = "fecha"
 COL_HORA = "Hora"
 COL_DEMANDA = "Estimacion de Demanda por Balance (MWh)"
 
-SARIMA_ORDER = (1, 1, 1)
-SARIMA_SEASONAL_ORDER = (1, 0, 1, 168)
+SARIMA_ORDER = (1, 1, 0)                 # antes (1, 1, 1)
+SARIMA_SEASONAL_ORDER = (1, 0, 0, 168)   # antes (1, 0, 1, 168)
 
 LAG_SEMANA_1 = 24 * 7     # 168
 LAG_SEMANA_2 = 24 * 14    # 336
@@ -241,7 +268,9 @@ def construir_matriz_exogena_region(region, exogenas_globales, exog_names, data_
         dfs.append(preparar_exogena_horaria(pd.read_csv(ruta), variable))
 
     if len(dfs) == 0:
-        raise ValueError("No hay ninguna exogena activa.")
+        # Sin exogenas: SARIMA puro (corrida de referencia "sin exogenas").
+        print(f"\nExogenas {region}: ninguna (SARIMA sin exogenas)")
+        return pd.DataFrame({"datetime": pd.Series([], dtype="datetime64[ns]")})
 
     exog = dfs[0]
     for df_next in dfs[1:]:
@@ -312,15 +341,34 @@ def construir_exogenas_futuras(X_completo, train_end, horizon, exog_names):
 # SARIMAX
 # =========================================================
 
+class _SARIMAXRapido(SARIMAX):
+    """Mismo SARIMAX y misma verosimilitud, pero con X*beta restado de la demanda en lugar de sumado como
+    intercepto variable en el tiempo. Asi el sistema es invariante y el filtro de Kalman puede
+    estabilizarse (ver docstring del modulo, cambio del 28/11/2026). Solo para estimar parametros."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._y_original = np.array(self.ssm.endog, copy=True)  # (1, nobs)
+
+    def update(self, params, **kwargs):
+        params = super().update(params, **kwargs)
+        if self.mle_regression:
+            intercepto = np.array(self.ssm["obs_intercept"])  # X*beta, (1, nobs)
+            self.ssm["obs_intercept"] = np.zeros(1, dtype=intercepto.dtype)
+            prefijo = self.ssm.prefix
+            self.ssm._initialize_representation(prefijo)
+            self.ssm._representations[prefijo]["obs"][:] = self._y_original - intercepto
+        return params
+
+
 def entrenar_predecir_sarimax(train, horizon, order, seasonal_order=(0, 0, 0, 0), X_train=None, X_test=None):
     y_train = np.asarray(train, dtype=float)
 
-    X_train_arr = np.asarray(X_train, dtype=float) if X_train is not None else None
-    X_test_arr = np.asarray(X_test, dtype=float) if X_test is not None else None
+    # Una matriz sin columnas (corrida sin exogenas) equivale a no pasar exog.
+    X_train_arr = np.asarray(X_train, dtype=float) if X_train is not None and np.shape(X_train)[-1] > 0 else None
+    X_test_arr = np.asarray(X_test, dtype=float) if X_test is not None and np.shape(X_test)[-1] > 0 else None
 
-    model = SARIMAX(
-        endog=y_train,
-        exog=X_train_arr,
+    kwargs_modelo = dict(
         order=order,
         seasonal_order=seasonal_order,
         enforce_stationarity=False,
@@ -328,17 +376,15 @@ def entrenar_predecir_sarimax(train, horizon, order, seasonal_order=(0, 0, 0, 0)
         simple_differencing=False,
     )
 
+    # Con exogenas los parametros se estiman con _SARIMAXRapido (misma verosimilitud, ver docstring).
+    clase = _SARIMAXRapido if X_train_arr is not None else SARIMAX
+    model = clase(endog=y_train, exog=X_train_arr, **kwargs_modelo)
+
+    # cov_type="none": sin covarianza de los parametros (no se usa; ver docstring).
     try:
-        fitted = model.fit(disp=False, maxiter=100, low_memory=True)
+        fitted = model.fit(disp=False, maxiter=100, low_memory=True, cov_type="none")
     except TypeError:
-        fitted = model.fit(disp=False, maxiter=100)
-
-    pred = fitted.predict(start=len(y_train), end=len(y_train) + horizon - 1, exog=X_test_arr)
-
-    aic = fitted.aic
-    bic = fitted.bic
-
-    pred = np.asarray(pred)
+        fitted = model.fit(disp=False, maxiter=100, cov_type="none")
 
     try:
         converged = fitted.mle_retvals.get("converged", None)
@@ -347,6 +393,23 @@ def entrenar_predecir_sarimax(train, horizon, order, seasonal_order=(0, 0, 0, 0)
         print(f"      Iterations: {iterations}")
     except Exception:
         pass
+
+    if X_train_arr is not None:
+        # Pronostico, AIC y BIC con el SARIMAX normal en los parametros estimados (una sola pasada del filtro).
+        params = fitted.params
+        del fitted, model
+        model = SARIMAX(endog=y_train, exog=X_train_arr, **kwargs_modelo)
+        try:
+            fitted = model.filter(params, low_memory=True, cov_type="none")
+        except TypeError:
+            fitted = model.filter(params, cov_type="none")
+
+    pred = fitted.predict(start=len(y_train), end=len(y_train) + horizon - 1, exog=X_test_arr)
+
+    aic = fitted.aic
+    bic = fitted.bic
+
+    pred = np.asarray(pred)
 
     del fitted
     del model
@@ -424,7 +487,8 @@ class _ResultsAccumulator:
         self.config_usada = []
 
 
-NOMBRE_MODELO = "SARIMAX_1_1_1__1_0_1_168_EXOG_2M"
+# Antes "SARIMAX_1_1_1__1_0_1_168_EXOG_2M" (orden y ventana anteriores).
+NOMBRE_MODELO = "SARIMAX_1_1_0__1_0_0_168"
 
 
 def _region_de_serie(nombre_serie):

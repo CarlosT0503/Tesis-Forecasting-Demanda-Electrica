@@ -35,6 +35,14 @@ de las de XGBoost (que no la tienen) -- por eso este modulo trae su propia
 copia en vez de importar metrics.py.
 
 Todo lo demas es una copia literal de la celda 58.
+
+Cambios del 27/11/2026:
+  - Entrenamiento por defecto de 3600 h (5 meses) en lugar de 2160 h, igual
+    que el resto de los modelos.
+  - `exog_cols=[]` permitido (referencia "sin exogenas"): la red queda solo
+    con la rama de historia de la demanda (LSTM -> Dense(168)); no se crea la
+    rama de exogenas futuras ni su escalador. Con exogenas, la arquitectura
+    es la misma de siempre.
 """
 
 import os
@@ -62,7 +70,7 @@ from ..errores_log import registrar_error
 # =========================================================
 
 FORECAST_HORIZON_DEFAULT = 24 * 7          # 168 horas
-TRAIN_LAST_HOURS_DEFAULT = 24 * 30 * 3     # 2160 horas = 3 meses
+TRAIN_LAST_HOURS_DEFAULT = 24 * 30 * 5     # 3600 horas = 5 meses (antes 2160 h = 3 meses)
 
 WINDOW_OPTIONS = [24, 48, 168]             # ventanas que prueba Optuna
 
@@ -219,7 +227,9 @@ def merge_exogenas(region, exogenas_globales, exog_cols, data_dir):
         dfs.append(_normalizar_exogena(pd.read_csv(ruta), variable))
 
     if len(dfs) == 0:
-        raise ValueError("No hay exogenas activas.")
+        # Sin exogenas (corrida de referencia, 27/11/2026): la red usa solo la
+        # historia de la demanda (sin rama de exogenas futuras).
+        return pd.DataFrame({"datetime": pd.Series([], dtype="datetime64[ns]")})
 
     exog_df = dfs[0]
     for aux in dfs[1:]:
@@ -334,6 +344,25 @@ def construir_future_exog_directa(exog, origin, horizon, exog_cols):
 # ESCALADO
 # =========================================================
 
+class _EscaladorSinColumnas:
+    """Sustituye a StandardScaler cuando no hay exogenas (sklearn no acepta 0 columnas)."""
+
+    def fit(self, X):
+        return self
+
+    def transform(self, X):
+        return np.empty((len(X), 0))
+
+
+def _nuevo_escalador_exog(exog_cols):
+    return StandardScaler() if len(exog_cols) > 0 else _EscaladorSinColumnas()
+
+
+def _entradas_modelo(X_hist, X_future):
+    """Entradas de la red: sin exogenas solo existe la rama de historia."""
+    return [X_hist, X_future] if np.shape(X_future)[-1] > 0 else X_hist
+
+
 def escalar_historia(y, exog, scaler_y, scaler_exog, exog_cols):
     y_scaled = scaler_y.transform(np.asarray(y).reshape(-1, 1))
     exog_scaled = scaler_exog.transform(pd.DataFrame(exog)[exog_cols])
@@ -379,6 +408,13 @@ def construir_modelo_lstm_directo(window, n_features_hist, n_exog, units, dropou
     hist_input = Input(shape=(window, n_features_hist), name="historia")
     hist_encoded = LSTM(units, dropout=dropout, name="lstm")(hist_input)
 
+    if n_exog == 0:
+        # Sin exogenas: solo la rama de historia.
+        output = Dense(forecast_horizon, name="demanda_horizonte")(hist_encoded)
+        model = Model(inputs=hist_input, outputs=output)
+        model.compile(loss="mse", optimizer=tf.keras.optimizers.Adam(learning_rate=learning_rate))
+        return model
+
     future_input = Input(shape=(forecast_horizon, n_exog), name="exogenas_futuras")
     future_flat = Flatten(name="flatten_exogenas")(future_input)
 
@@ -414,7 +450,7 @@ def objective_lstm(trial, train_y, train_exog, exog_cols, forecast_horizon):
     core_exog = train_exog.iloc[:-val_horizon].reset_index(drop=True)
 
     scaler_y = StandardScaler()
-    scaler_exog = StandardScaler()
+    scaler_exog = _nuevo_escalador_exog(exog_cols)
 
     scaler_y.fit(np.asarray(core_y).reshape(-1, 1))
     scaler_exog.fit(core_exog[exog_cols])
@@ -440,7 +476,7 @@ def objective_lstm(trial, train_y, train_exog, exog_cols, forecast_horizon):
     early_stop = EarlyStopping(monitor="val_loss", patience=PATIENCE_LSTM, restore_best_weights=True)
 
     model.fit(
-        [X_hist, X_future], Y,
+        _entradas_modelo(X_hist, X_future), Y,
         validation_split=0.2,
         epochs=EPOCHS_LSTM,
         batch_size=params["batch_size"],
@@ -464,7 +500,7 @@ def objective_lstm(trial, train_y, train_exog, exog_cols, forecast_horizon):
     future_scaled = scaler_exog.transform(future_exog[exog_cols])
 
     pred_scaled = model.predict(
-        [hist_scaled.reshape(1, window, -1), future_scaled.reshape(1, forecast_horizon, len(exog_cols))],
+        _entradas_modelo(hist_scaled.reshape(1, window, -1), future_scaled.reshape(1, forecast_horizon, len(exog_cols))),
         verbose=0,
     )[0]
 
@@ -522,7 +558,7 @@ def forecast_lstm_directo(train_y, train_exog, full_exog, test_origin, best_para
         window = best_params["window"]
 
         scaler_y = StandardScaler()
-        scaler_exog = StandardScaler()
+        scaler_exog = _nuevo_escalador_exog(exog_cols)
 
         scaler_y.fit(np.asarray(train_y).reshape(-1, 1))
         scaler_exog.fit(train_exog[exog_cols])
@@ -547,7 +583,7 @@ def forecast_lstm_directo(train_y, train_exog, full_exog, test_origin, best_para
         early_stop = EarlyStopping(monitor="val_loss", patience=PATIENCE_LSTM, restore_best_weights=True)
 
         model.fit(
-            [X_hist, X_future], Y,
+            _entradas_modelo(X_hist, X_future), Y,
             validation_split=0.2,
             epochs=EPOCHS_LSTM,
             batch_size=best_params["batch_size"],
@@ -565,7 +601,7 @@ def forecast_lstm_directo(train_y, train_exog, full_exog, test_origin, best_para
         future_scaled = scaler_exog.transform(future_exog[exog_cols])
 
         pred_scaled = model.predict(
-            [hist_scaled.reshape(1, window, -1), future_scaled.reshape(1, forecast_horizon, len(exog_cols))],
+            _entradas_modelo(hist_scaled.reshape(1, window, -1), future_scaled.reshape(1, forecast_horizon, len(exog_cols))),
             verbose=0,
         )[0]
 

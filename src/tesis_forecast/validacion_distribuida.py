@@ -7,7 +7,7 @@ Comprueba, contra el plan (`ventanas_tools.plan_dataframe`) y la ventana (`windo
   predicciones 168 predicciones de prueba por region (y modelo), fechas = la ventana de prueba, valores finitos
   metricas     MAPE, sMAPE, MAE y RMSE finitas y no negativas
   configuracion config.json coincide con el plan (modelo, ventana, exogenas, horas, intentos de Optuna, semilla)
-  optuna       por region (y componente) intentos COMPLETE = presupuesto; con valores finitos; avisa de exceso
+  optuna       por region (y componente) intentos COMPLETE = presupuesto; con valores finitos; avisa de exceso (H27)
   versiones    el ambiente del trabajador (versiones y datos) es compatible con el de referencia
   integridad   huella SHA-256 de cada archivo; si ya se habia validado, avisa si cambio
   errores      errores de region del ultimo intento en log.txt
@@ -210,9 +210,9 @@ def validar_corrida(run_dir, ventana, run_name, *, trabajador="", ambiente=None,
                 if completos < esperado_trials:
                     inf.error("optuna", "%s: %d intentos COMPLETE de %d" % (nombre, completos, esperado_trials))
                 elif completos > esperado_trials:
-                    inf.aviso("optuna", "%s: %d intentos COMPLETE, presupuesto %d (exceso respecto al presupuesto de intentos)" % (nombre, completos, esperado_trials))
+                    inf.aviso("optuna", "%s: %d intentos COMPLETE, presupuesto %d (exceso, ver H27)" % (nombre, completos, esperado_trials))
                 if completos and finitos == 0:
-                    inf.error("optuna", "%s: ningun intento con valor finito (el ajuste no opero; ver REPRODUCIBILIDAD.md, XGBoost)" % nombre)
+                    inf.error("optuna", "%s: ningun intento con valor finito (el ajuste no opero; ver H24)" % nombre)
                 elif finitos < completos:
                     inf.aviso("optuna", "%s: %d de %d intentos con valor infinito/NaN" % (nombre, completos - finitos, completos))
             inf.resumen["grupos_optuna"] = int(tr.groupby(claves).ngroups)

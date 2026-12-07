@@ -65,7 +65,14 @@ def main():
     ap.add_argument("--data-dir", required=True)
     ap.add_argument("--base-ventanas", default=None, help="sustituye io_drive.BASE_DIR_VENTANAS (pruebas)")
     ap.add_argument("--stubs-pesados", action="store_true")
+    ap.add_argument("--sin-tensorflow", action="store_true",
+                    help="no carga TensorFlow (para SARIMAX/XGBoost/LightGBM en la PC: ahorra RAM por proceso)")
     args = ap.parse_args()
+
+    if args.sin_tensorflow:
+        for nombre in ["tensorflow", "tensorflow.keras", "tensorflow.keras.models", "tensorflow.keras.layers",
+                       "tensorflow.keras.callbacks", "tensorflow.keras.optimizers", "tensorflow.keras.backend"]:
+            sys.modules[nombre] = mock.MagicMock()
 
     if args.stubs_pesados:
         for nombre in [

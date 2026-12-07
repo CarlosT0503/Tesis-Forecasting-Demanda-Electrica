@@ -291,7 +291,9 @@ def construir_matriz_exogena_region(region, exogenas_globales, exog_names, data_
         dfs.append(preparar_exogena_lag168(pd.read_csv(ruta), variable))
 
     if len(dfs) == 0:
-        raise ValueError("No hay exogenas activas.")
+        # Sin exogenas (corrida de referencia, 27/11/2026): componentes solo con rezagos.
+        print(f"\nExogenas ensemble {region}: ninguna")
+        return pd.DataFrame({"datetime": pd.Series([], dtype="datetime64[ns]")})
 
     exog = dfs[0]
     for df_next in dfs[1:]:
@@ -427,6 +429,7 @@ def tunear_lstm(train_component, nombre_serie, exog_train, n_trials, output_dir,
         study_name=f"{nombre_serie}_LSTM_trend_EXOG_ALL",
         storage=f"sqlite:///{db_path}",
         load_if_exists=True,
+        sampler=optuna.samplers.TPESampler(seed=SEED),
     )
 
     completed = len([t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE])
@@ -575,6 +578,7 @@ def tunear_fcnn(train_component, nombre_serie, exog_train, n_trials, output_dir,
         study_name=f"{nombre_serie}_FCNN_seasonal_EXOG_ALL",
         storage=f"sqlite:///{db_path}",
         load_if_exists=True,
+        sampler=optuna.samplers.TPESampler(seed=SEED),
     )
 
     completed = len([t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE])

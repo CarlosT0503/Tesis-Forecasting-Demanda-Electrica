@@ -28,7 +28,7 @@ from .loaders import (
 
 FECHA_INICIO = "2002-01-01"
 FECHA_CORTE_INICIO = "2019-01-01"
-FECHA_CORTE_FIN = "2026-03-01"
+FECHA_CORTE_FIN = "2026-05-01"  # escenario B: valores observados hasta mayo de 2026 (antes "2026-03-01")
 
 
 def drop_every_13th(series: pd.Series) -> pd.Series:

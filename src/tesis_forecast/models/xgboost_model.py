@@ -38,6 +38,15 @@ modulo:
 
 Todo lo demas -- nombres de funciones, formulas, constantes de negocio,
 orden de operaciones -- es una copia literal de la celda 49.
+
+Cambios del 27/11/2026:
+  - Entrenamiento por defecto de 3600 h (5 meses) en lugar de 336 h. Con
+    336 h la validacion de Optuna (ultimas 168 h) dejaba 168 filas de ajuste
+    y, con 168 rezagos, cero filas utiles: los 10 intentos devolvian
+    infinito y el modelo final usaba parametros sin tunear. Con 3600 h los
+    10 intentos dan valores finitos (medido el 26/11/2026).
+  - Etiqueta del modelo "XGBoost_Tuned" (antes "XGBoost_Tuned_2Semanas").
+  - `exog_cols=[]` permitido (referencia "sin exogenas": solo rezagos).
 """
 
 import os
@@ -57,7 +66,8 @@ from ..metrics import mape, smape, calcular_metricas
 # =========================================================
 
 FORECAST_HORIZON_DEFAULT = 24 * 7    # 168 horas
-TRAIN_LAST_HOURS_DEFAULT = 24 * 14   # 336 horas = 2 semanas
+TRAIN_LAST_HOURS_DEFAULT = 24 * 30 * 5   # 3600 horas = 5 meses (antes 336 h = 2 semanas)
+NOMBRE_MODELO = "XGBoost_Tuned"          # antes "XGBoost_Tuned_2Semanas"
 N_TRIALS_OPTUNA_DEFAULT = 10
 
 WINDOW_DEFAULT = 168                 # una semana de lags, fijo (no configurable)
@@ -204,7 +214,9 @@ def merge_exogenas(region, exogenas_globales, exog_cols, data_dir):
         exog_df = aux if exog_df is None else exog_df.merge(aux, on="datetime", how="outer")
 
     if exog_df is None:
-        raise ValueError("No hay ninguna exogena activa en exog_cols.")
+        # Sin exogenas (corrida de referencia): solo lags de la demanda.
+        print(f"\nExogenas cargadas para {region}: ninguna")
+        return pd.DataFrame({"datetime": pd.Series([], dtype="datetime64[ns]")})
 
     exog_df = exog_df.sort_values("datetime").reset_index(drop=True)
 
@@ -753,15 +765,15 @@ def evaluar_serie(nombre_serie, serie, fechas, exogenas_df, exog_cols, train_hou
             contexto["test_exog"],
         )
 
-        validar_horizonte("XGBoost_Tuned_2Semanas", pred, forecast_horizon)
+        validar_horizonte(NOMBRE_MODELO, pred, forecast_horizon)
 
         metricas = calcular_metricas(contexto["test"], pred)
 
         if metricas:
-            guardar_metricas(resultados, nombre_serie, "XGBoost_Tuned_2Semanas", True, metricas, contexto["horizonte_usado"])
-            guardar_predicciones(resultados, nombre_serie, contexto["fechas_test"], pred, "XGBoost_Tuned_2Semanas")
+            guardar_metricas(resultados, nombre_serie, NOMBRE_MODELO, True, metricas, contexto["horizonte_usado"])
+            guardar_predicciones(resultados, nombre_serie, contexto["fechas_test"], pred, NOMBRE_MODELO)
 
-            print(f"      XGBoost_Tuned_2Semanas: MAPE={metricas['MAPE']:.2f}%")
+            print(f"      {NOMBRE_MODELO}: MAPE={metricas['MAPE']:.2f}%")
 
     except Exception as e:
         print(f"      Error evaluando {nombre_serie}: {type(e).__name__}: {e}")

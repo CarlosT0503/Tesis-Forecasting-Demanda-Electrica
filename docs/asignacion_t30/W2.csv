@@ -1,0 +1,6 @@
+ventana,nivel,run_name,trabajador,modelo,regiones,duracion_estimada_min
+S1,T30,FCNN_train3600h_fh168h_Temp-IGAE-Gen_t30,W2,fcnn,BCA-CEN-NES-NOR-NTE-OCC-ORI-PEN,122.4
+S1,T30,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen_t30,W2,lstm_resid,BCA-CEN-NES-NOR-NTE-OCC-ORI-PEN,60.0
+S3,T30,FCNN_train3600h_fh168h_Temp-IGAE-Gen_t30,W2,fcnn,BCA-CEN-NES-NOR-NTE-OCC-ORI-PEN,122.4
+S4,T30,LSTM_Resid_Trend_Seasonal_train3600h_fh168h_Temp-IGAE-Gen_t30,W2,lstm_resid,BCA-CEN-NES-NOR-NTE-OCC-ORI-PEN,60.0
+S2,T30,LSTM_Directa_train3600h_fh168h_Temp-IGAE-Gen_t30,W2,lstm_direct,BCA-CEN-NES-NOR-NTE-OCC-ORI-PEN,258.6

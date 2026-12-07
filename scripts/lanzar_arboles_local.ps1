@@ -1,5 +1,5 @@
 # Lanza en la PC XGBoost y LightGBM (T1 y luego T3, semanas S4 S1 S2 S3) con prioridad normal
-# (un hilo por proceso). Usa el entorno aislado .venv_local (ver docs/EJECUCION.md).
+# (un hilo por proceso). Usa el entorno aislado .venv_local (ver docs/INSTRUCCIONES_EJECUCION.md).
 # Reanudable: si se interrumpe, volver a ejecutarlo continua desde la ultima region guardada.
 $repo = Split-Path -Parent $PSScriptRoot
 Set-Location $repo

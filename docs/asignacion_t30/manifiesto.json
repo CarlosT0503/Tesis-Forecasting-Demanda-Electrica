@@ -1,0 +1,28 @@
+{
+  "total_corridas": 16,
+  "por_trabajador": {
+    "PRINCIPAL": {
+      "corridas": 3,
+      "horas_estimadas": 9.6
+    },
+    "W2": {
+      "corridas": 5,
+      "horas_estimadas": 10.4
+    },
+    "W3": {
+      "corridas": 4,
+      "horas_estimadas": 9.4
+    },
+    "PC": {
+      "corridas": 4,
+      "horas_estimadas": 8.4
+    }
+  },
+  "min_por_region": {
+    "fcnn": 15.3,
+    "lstm_resid": 7.5,
+    "ensemble_stl": 5.25,
+    "lstm_direct": 32.33
+  },
+  "nivel": "T30"
+}

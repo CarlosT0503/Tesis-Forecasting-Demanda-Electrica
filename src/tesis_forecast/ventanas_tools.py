@@ -237,11 +237,18 @@ def construir_configs(nivel: str, ventana: str) -> list:
         _cfg("ensemble_stl", EXOG_5, ventana, 3600, "S-ext T2"),
     ]
 
+    if nivel == NIVEL_V2:
+        return construir_configs_v2(ventana)
+    if nivel == NIVEL_T30:
+        return construir_configs_t30(ventana)
+
+    # T3 fija la ventana de entrenamiento de la campana original (los defaults de los modelos
+    # cambiaron a 3600 h el 27/11/2026): asi sus RUN_NAME siguen siendo los de los resultados guardados.
     t3 = []
     for c in build_individual_exog_matrix(exogenas=["Temperatura", "IGAE", "Generacion", "Importacion", "Exportacion"]):
-        t3.append(_cfg(c.modelo, c.exogenas, ventana, None, "S-ext T3 individual"))
+        t3.append(_cfg(c.modelo, c.exogenas, ventana, TRAIN_HOURS_CAMPANIA_ORIGINAL.get(c.modelo), "S-ext T3 individual"))
     for modelo in ["xgboost", "lightgbm", "lstm_direct", "sarimax", "fcnn", "ensemble_stl", "lstm_resid"]:
-        t3.append(_cfg(modelo, ["Temperatura", "IGAE"], ventana, None, "S-ext T3 Temp+IGAE"))
+        t3.append(_cfg(modelo, ["Temperatura", "IGAE"], ventana, TRAIN_HOURS_CAMPANIA_ORIGINAL.get(modelo), "S-ext T3 Temp+IGAE"))
     for modelo in sorted(FAMILIAS_TIMEFIX):
         t3.append(_cfg(modelo, EXOG_5, ventana, 3600, "S-ext T3 combinacion completa"))
 
@@ -266,7 +273,93 @@ def construir_configs(nivel: str, ventana: str) -> list:
         return t2
     if nivel == "T3":
         return _quitar_repetidas(t3, set(nombres_previos))
-    raise ValueError("nivel debe ser 'T1', 'T2' o 'T3'")
+    raise ValueError("nivel debe ser 'T1', 'T2', 'T3', '%s' o '%s'" % (NIVEL_V2, NIVEL_T30))
+
+
+# =========================================================
+# 2b. PLAN V2
+# =========================================================
+
+# Ventana de entrenamiento de la campana original (antes de igualar todo a 3600 h).
+TRAIN_HOURS_CAMPANIA_ORIGINAL = {"xgboost": 336, "lightgbm": 336, "sarimax": 1440, "lstm_direct": 2160}
+
+NIVEL_V2 = "V2"
+TRAIN_HOURS_V2 = 3600
+MODELOS_EXOG_V2 = ["sarimax", "xgboost", "lightgbm", "fcnn", "lstm_resid", "lstm_direct", "ensemble_stl"]
+
+# Importacion y exportacion solo donde hay flujo (en CEN, NOR, NTE y OCC valen cero
+# en todo el periodo). En PEN la importacion es casi siempre cero: solo exportacion.
+REGIONES_IMP_V2 = ["BCA", "NES", "ORI"]
+REGIONES_EXP_V2 = ["BCA", "NES", "ORI", "PEN"]
+
+# "Generacion sola" ya existe con 3600 h en estos modelos (campana original) y no
+# depende de los datos que cambiaron: se conserva, no se vuelve a correr.
+GEN_SOLA_CONSERVADA_V2 = {"fcnn", "lstm_resid", "ensemble_stl"}
+
+# Pasos del diseno incremental: (paso, etiqueta, exogenas canonicas, regiones o None = las 8)
+PASOS_V2 = [
+    (0, "sin exogenas", [], None),
+    (1, "temperatura", ["Temperatura"], None),
+    (1, "IGAE", ["IGAE"], None),
+    (1, "generacion", ["Generacion"], None),
+    (1, "importacion", ["Importacion"], REGIONES_IMP_V2),
+    (1, "exportacion", ["Exportacion"], REGIONES_EXP_V2),
+    (2, "temperatura + IGAE", ["Temperatura", "IGAE"], None),
+    (3, "comun: temperatura + IGAE + generacion", ["Temperatura", "IGAE", "Generacion"], None),
+    (4, "comun + importacion + exportacion", ["Temperatura", "IGAE", "Generacion", "Importacion", "Exportacion"], REGIONES_IMP_V2),
+    (4, "comun + exportacion (PEN)", ["Temperatura", "IGAE", "Generacion", "Exportacion"], ["PEN"]),
+]
+
+
+def exogenas_v2(modelo: str, exogenas: list) -> list:
+    """Exogenas de un paso para un modelo. Los 7 modelos usan exactamente las mismas (IGAE total,
+    sin los sectores primario/secundario/terciario de la campana original; decision del 27/11/2026)."""
+    return list(exogenas)
+
+
+def construir_configs_v2(ventana: str, modelos: Optional[list] = None) -> list:
+    """Configuraciones de la campana V2 para una semana: 7 modelos con exogenas x pasos 0-4,
+    todos con 3600 h de entrenamiento y 168 h de horizonte. Cada config lleva sus regiones."""
+    windows.get_ventana(ventana)
+    from .config import ExperimentConfig
+
+    configs = []
+    for modelo in (modelos or MODELOS_EXOG_V2):
+        for paso, etiqueta, exogenas, regiones in PASOS_V2:
+            if exogenas == ["Generacion"] and modelo in GEN_SOLA_CONSERVADA_V2:
+                continue
+            configs.append(ExperimentConfig(
+                modelo=modelo, exogenas=exogenas_v2(modelo, exogenas), train_hours=TRAIN_HOURS_V2,
+                forecast_horizon=windows.HORAS_VENTANA, ventana=ventana,
+                regiones=list(regiones) if regiones else None,
+                notas="V2 paso %d: %s" % (paso, etiqueta),
+            ))
+    return configs
+
+
+# Experimento de 30 trials de Optuna (2/12/2026): las 4 redes con la configuracion comun
+# (temperatura + IGAE + generacion) y 30 trials en lugar de 5, para saber si perdian por falta de ajuste.
+NIVEL_T30 = "T30"
+TRIALS_T30 = 30
+SUFIJO_T30 = "t30"
+MODELOS_T30 = ["fcnn", "lstm_resid", "ensemble_stl", "lstm_direct"]
+
+
+def construir_configs_t30(ventana: str, modelos: Optional[list] = None) -> list:
+    """Misma configuracion comun de V2 (3600 h, 168 h, 8 regiones) con `TRIALS_T30` trials de Optuna.
+    El sufijo `_t30` en el RUN_NAME evita sobrescribir los resultados de V2 (5 trials)."""
+    windows.get_ventana(ventana)
+    from .config import ExperimentConfig
+
+    return [
+        ExperimentConfig(
+            modelo=modelo, exogenas=exogenas_v2(modelo, ["Temperatura", "IGAE", "Generacion"]),
+            train_hours=TRAIN_HOURS_V2, forecast_horizon=windows.HORAS_VENTANA, ventana=ventana,
+            optuna_n_trials=TRIALS_T30, sufijo_run_name=SUFIJO_T30,
+            notas="T30: configuracion comun con %d trials de Optuna" % TRIALS_T30,
+        )
+        for modelo in (modelos or MODELOS_T30)
+    ]
 
 
 def plan_dataframe(ventanas: Optional[list] = None, niveles: tuple = ("T1", "T2", "T3")) -> pd.DataFrame:

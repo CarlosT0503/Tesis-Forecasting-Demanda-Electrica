@@ -244,17 +244,19 @@ def descargar_carpeta_drive(folder_id, destino, nombres=None, servicio=None, des
     return {"bajados": bajados, "omitidos": len(omitidos), "repetidos": repetidos, "md5_drive_malos": md5_malos}
 
 
-def preparar_datos(data_dir, repo_dir, destino=DESTINO_DATOS_COLAB, servicio=None, descargar=None):
+def preparar_datos(data_dir, repo_dir, destino=DESTINO_DATOS_COLAB, servicio=None, descargar=None,
+                   archivo_id="datos_carpeta_id.txt", archivo_md5="datos_locales_MD5SUMS.txt"):
     """Devuelve la carpeta de datos a usar. Si `data_dir` (en el Drive del trabajador) ya tiene archivos, se usa tal cual
-    (Colab principal). Si no, se descargan los datos de la carpeta compartida (id en docs/datos_carpeta_id.txt) a `destino`."""
+    (Colab principal). Si no, se descargan los datos de la carpeta compartida (id en docs/<archivo_id>) a `destino`.
+    La campana V2 pasa archivo_id="datos_v2_carpeta_id.txt" y archivo_md5="datos_locales_v2_MD5SUMS.txt"."""
     if os.path.isdir(data_dir) and any(True for _ in os.scandir(data_dir)):
         print("Datos: se usa la carpeta del propio Drive (%s)" % data_dir)
         return data_dir
-    ruta_id = os.path.join(repo_dir, "docs", "datos_carpeta_id.txt")
+    ruta_id = os.path.join(repo_dir, "docs", archivo_id)
     folder_id = open(ruta_id, encoding="utf-8").read().strip() if os.path.isfile(ruta_id) else ""
     if not folder_id:
-        raise RuntimeError("No hay datos en %s y falta el id de la carpeta compartida (docs/datos_carpeta_id.txt)" % data_dir)
-    ruta_md5 = os.path.join(repo_dir, "docs", "datos_locales_MD5SUMS.txt")
+        raise RuntimeError("No hay datos en %s y falta el id de la carpeta compartida (docs/%s)" % (data_dir, archivo_id))
+    ruta_md5 = os.path.join(repo_dir, "docs", archivo_md5)
     nombres = set(leer_md5(ruta_md5)) if os.path.isfile(ruta_md5) else None
     print("Datos: descargando (solo lectura) la carpeta compartida de Drive a %s ..." % destino)
     r = descargar_carpeta_drive(folder_id, destino, nombres, servicio, descargar)

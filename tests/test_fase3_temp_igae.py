@@ -145,15 +145,18 @@ def test_defaults_y_run_names_via_resolve_run_real():
         print(f"SALTADO test_defaults_y_run_names_via_resolve_run_real (runner.py no importable aqui: {_RUNNER_IMPORT_ERROR})")
         return
 
+    # Desde el 27/11/2026 todos los modelos entrenan por defecto con 3600 h (campana V2).
+    # DEFAULTS_ESPERADOS / RUN_NAMES_ESPERADOS documentan la campana original (Fase 3), cuyos
+    # resultados guardados conservan esos nombres; aqui se verifica el default VIGENTE.
     configs = _construir_configs_temp_igae()
     for c in configs:
         resolved = resolve_run(c)
-        th_esperado, fh_esperado = DEFAULTS_ESPERADOS[c.modelo]
-        assert resolved.train_hours == th_esperado, f"{c.modelo}: train_hours={resolved.train_hours}, esperado={th_esperado}"
+        _, fh_esperado = DEFAULTS_ESPERADOS[c.modelo]
+        assert resolved.train_hours == 3600, f"{c.modelo}: train_hours={resolved.train_hours}, esperado=3600"
         assert resolved.forecast_horizon == fh_esperado, f"{c.modelo}: forecast_horizon={resolved.forecast_horizon}, esperado={fh_esperado}"
         assert resolved.train_hours == MODEL_DEFAULTS[c.modelo]["train_hours"]
         assert resolved.forecast_horizon == MODEL_DEFAULTS[c.modelo]["forecast_horizon"]
-        assert resolved.run_name == RUN_NAMES_ESPERADOS[c.modelo]
+        assert resolved.run_name == build_run_name(c.modelo, 3600, fh_esperado, c.exogenas)
     print("OK test_defaults_y_run_names_via_resolve_run_real")
 
 

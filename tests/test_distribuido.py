@@ -24,7 +24,7 @@ from tesis_forecast import distribuido as dd  # noqa: E402
 
 ORIG = os.path.join(RAIZ, "resultados_locales", "Pipeline_Resultados_Ventanas", "S4")
 OK_RUN = "LightGBM_train336h_fh168h_Gen"          # valida
-DEFECTO_RUN = "XGBoost_train336h_fh168h_Gen"      # todos los intentos de Optuna en inf
+DEFECTO_RUN = "XGBoost_train336h_fh168h_Gen"      # todos los intentos de Optuna en inf (H24)
 TRUNC_RUN = "LightGBM_train336h_fh168h_IGAE"      # se trunca a 3 regiones
 ALTERADA_RUN = "LightGBM_train336h_fh168h_Imp"    # se altera un archivo despues de validar
 FALLOS = []
